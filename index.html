@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DMX512">
+<meta name="apple-mobile-web-app-title" content="DIMMER">
 <meta name="theme-color" content="#0d0d0f">
-<title>DMX512</title>
+<title>DIMMER</title>
 <style>
   :root {
     --bg: #0d0d0f;
@@ -136,7 +136,7 @@
 
 <div class="top-bar">
   <div class="title-wrap">
-    <strong>DMX512</strong>
+    <strong>DIMMER</strong>
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
   <div class="actions">
@@ -151,129 +151,136 @@
   <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0–LINK1)</button>
 </div>
 
-<div id="screen1" class="screen active"></div>
-<div id="screen2" class="screen"></div>
+<div id="screen1" class="screen active">
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH0</div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"><div class="ch-val" id="ch_val_0">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH1</div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"><div class="ch-val" id="ch_val_1">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH2</div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"><div class="ch-val" id="ch_val_2">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH3</div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"><div class="ch-val" id="ch_val_3">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH4</div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"><div class="ch-val" id="ch_val_4">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH5</div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"><div class="ch-val" id="ch_val_5">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH6</div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"><div class="ch-val" id="ch_val_6">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH7</div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"><div class="ch-val" id="ch_val_7">0</div></div></div>
+</div>
+
+<div id="screen2" class="screen">
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label">LINK0</div>
+      <input id="link_slider_0" type="range" min="0" max="100" value="0" oninput="onLinkSlide(0, this.value)">
+      <div class="ch-val" id="link_val_0">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l0_b0"><input type="checkbox" id="cb_l0_b0" onchange="onLinkCheck(0, 0, this.checked)">CH0</label>
+      <label class="cb-item" id="lbl_l0_b1"><input type="checkbox" id="cb_l0_b1" onchange="onLinkCheck(0, 1, this.checked)">CH1</label>
+      <label class="cb-item" id="lbl_l0_b2"><input type="checkbox" id="cb_l0_b2" onchange="onLinkCheck(0, 2, this.checked)">CH2</label>
+      <label class="cb-item" id="lbl_l0_b3"><input type="checkbox" id="cb_l0_b3" onchange="onLinkCheck(0, 3, this.checked)">CH3</label>
+      <label class="cb-item" id="lbl_l0_b4"><input type="checkbox" id="cb_l0_b4" onchange="onLinkCheck(0, 4, this.checked)">CH4</label>
+      <label class="cb-item" id="lbl_l0_b5"><input type="checkbox" id="cb_l0_b5" onchange="onLinkCheck(0, 5, this.checked)">CH5</label>
+      <label class="cb-item" id="lbl_l0_b6"><input type="checkbox" id="cb_l0_b6" onchange="onLinkCheck(0, 6, this.checked)">CH6</label>
+      <label class="cb-item" id="lbl_l0_b7"><input type="checkbox" id="cb_l0_b7" onchange="onLinkCheck(0, 7, this.checked)">CH7</label>
+    </div>
+  </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label">LINK1</div>
+      <input id="link_slider_1" type="range" min="0" max="100" value="0" oninput="onLinkSlide(1, this.value)">
+      <div class="ch-val" id="link_val_1">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l1_b0"><input type="checkbox" id="cb_l1_b0" onchange="onLinkCheck(1, 0, this.checked)">CH0</label>
+      <label class="cb-item" id="lbl_l1_b1"><input type="checkbox" id="cb_l1_b1" onchange="onLinkCheck(1, 1, this.checked)">CH1</label>
+      <label class="cb-item" id="lbl_l1_b2"><input type="checkbox" id="cb_l1_b2" onchange="onLinkCheck(1, 2, this.checked)">CH2</label>
+      <label class="cb-item" id="lbl_l1_b3"><input type="checkbox" id="cb_l1_b3" onchange="onLinkCheck(1, 3, this.checked)">CH3</label>
+      <label class="cb-item" id="lbl_l1_b4"><input type="checkbox" id="cb_l1_b4" onchange="onLinkCheck(1, 4, this.checked)">CH4</label>
+      <label class="cb-item" id="lbl_l1_b5"><input type="checkbox" id="cb_l1_b5" onchange="onLinkCheck(1, 5, this.checked)">CH5</label>
+      <label class="cb-item" id="lbl_l1_b6"><input type="checkbox" id="cb_l1_b6" onchange="onLinkCheck(1, 6, this.checked)">CH6</label>
+      <label class="cb-item" id="lbl_l1_b7"><input type="checkbox" id="cb_l1_b7" onchange="onLinkCheck(1, 7, this.checked)">CH7</label>
+    </div>
+  </div>
+</div>
 
 <script>
-  const LOCAL_VERSION = '1.6';
-  const HEADER_BYTE = 0x55;
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var LOCAL_VERSION = '1.8';
+  var HEADER_BYTE = 0x55;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.body.classList.add('is-ios');
 
-  let pairedDevice = null;
-  let bleChar = null;
-  let isConnecting = false;
-  let activeMode = 1;
-  let wakeLock = null;
+  var pairedDevice = null;
+  var bleChar = null;
+  var isConnecting = false;
+  var activeMode = 1;
 
-  const chValues = new Array(8).fill(0);
-  const linkValues = [0, 0];
-  const linkMasks = [0, 0];
+  var chValues = [0, 0, 0, 0, 0, 0, 0, 0];
+  var linkValues = [0, 0];
+  var linkMasks = [0, 0];
 
-  const pendingPackets = new Map();
-  let isWriting = false;
+  var pendingQueue = [];
+  var isWriting = false;
 
-  // Bloqueo de reposo de pantalla mientras se usa la consola
-  async function requestWakeLock() {
-    if (!('wakeLock' in navigator)) return;
-    try {
-      wakeLock = await navigator.wakeLock.request('screen');
-    } catch (_) {}
+  function requestWakeLock() {
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').catch(function() {});
+    }
   }
 
   function buildPacket(cmd, val, extra) {
-    const crc = (HEADER_BYTE + cmd + val + extra) & 0xFF;
+    var crc = (HEADER_BYTE + cmd + val + extra) & 0xFF;
     return new Uint8Array([HEADER_BYTE, cmd, val, extra, crc]);
   }
 
   function enqueuePacket(cmd, val, extra) {
-    pendingPackets.set(cmd, buildPacket(cmd, val, extra));
+    var pkt = buildPacket(cmd, val, extra);
+    var found = false;
+    for (var i = 0; i < pendingQueue.length; i++) {
+      if (pendingQueue[i].cmd === cmd) {
+        pendingQueue[i].pkt = pkt;
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      pendingQueue.push({ cmd: cmd, pkt: pkt });
+    }
     processQueue();
   }
 
-  async function processQueue() {
-    if (isWriting || !bleChar || pendingPackets.size === 0) return;
+  function processQueue() {
+    if (isWriting || !bleChar || pendingQueue.length === 0) return;
     isWriting = true;
-    const [cmd, packet] = pendingPackets.entries().next().value;
-    pendingPackets.delete(cmd);
-    try {
-      await bleChar.writeValueWithoutResponse(packet);
-    } catch (e) {
-      console.error('BLE write error:', e);
-    } finally {
+    var item = pendingQueue.shift();
+    bleChar.writeValueWithoutResponse(item.pkt).then(function() {
       isWriting = false;
-      if (pendingPackets.size > 0) processQueue();
-    }
+      if (pendingQueue.length > 0) processQueue();
+    }).catch(function(e) {
+      console.error('BLE write error:', e);
+      isWriting = false;
+      if (pendingQueue.length > 0) processQueue();
+    });
   }
-
-  function createIndividualSliders() {
-    const container = document.getElementById('screen1');
-    for (let ch = 0; ch < 8; ch++) {
-      const card = document.createElement('div');
-      card.className = 'fader-card';
-      card.innerHTML = `
-        <div class="fader-top">
-          <div class="ch-label">CH${ch}</div>
-          <input id="ch_slider_${ch}" type="range" min="0" max="100" value="0" oninput="onChSlide(${ch}, this.value)">
-          <div class="ch-val" id="ch_val_${ch}">0</div>
-        </div>
-      `;
-      container.appendChild(card);
-    }
-  }
-
-  function createLinkSliders() {
-    const container = document.getElementById('screen2');
-    for (let idx = 0; idx < 2; idx++) {
-      const card = document.createElement('div');
-      card.className = 'fader-card';
-      let cbs = '';
-      for (let bit = 0; bit < 8; bit++) {
-        cbs += `
-          <label class="cb-item" id="lbl_l${idx}_b${bit}">
-            <input type="checkbox" id="cb_l${idx}_b${bit}" onchange="onLinkCheck(${idx}, ${bit}, this.checked)">
-            CH${bit}
-          </label>
-        `;
-      }
-      card.innerHTML = `
-        <div class="fader-top">
-          <div class="ch-label">LINK${idx}</div>
-          <input id="link_slider_${idx}" type="range" min="0" max="100" value="0" oninput="onLinkSlide(${idx}, this.value)">
-          <div class="ch-val" id="link_val_${idx}">0</div>
-        </div>
-        <div class="cb-grid">${cbs}</div>
-      `;
-      container.appendChild(card);
-    }
-  }
-
-  createIndividualSliders();
-  createLinkSliders();
 
   function onChSlide(ch, rawVal) {
-    const val = parseInt(rawVal, 10);
+    var val = parseInt(rawVal, 10);
     chValues[ch] = val;
     document.getElementById('ch_val_' + ch).textContent = val;
     if (activeMode === 1) enqueuePacket(ch, val, 0x00);
   }
 
   function onLinkSlide(idx, rawVal) {
-    const val = parseInt(rawVal, 10);
+    var val = parseInt(rawVal, 10);
     linkValues[idx] = val;
     document.getElementById('link_val_' + idx).textContent = val;
     if (activeMode === 2) enqueuePacket(8 + idx, val, linkMasks[idx]);
   }
 
   function onLinkCheck(idx, bit, isChecked) {
-    const otherIdx = idx === 0 ? 1 : 0;
+    var otherIdx = idx === 0 ? 1 : 0;
 
     if (isChecked) {
       if ((linkMasks[otherIdx] & (1 << bit)) !== 0) {
         linkMasks[otherIdx] &= ~(1 << bit);
-        const otherCb = document.getElementById(`cb_l${otherIdx}_b${bit}`);
-        const otherLbl = document.getElementById(`lbl_l${otherIdx}_b${bit}`);
+        var otherCb = document.getElementById('cb_l' + otherIdx + '_b' + bit);
+        var otherLbl = document.getElementById('lbl_l' + otherIdx + '_b' + bit);
         if (otherCb) otherCb.checked = false;
         if (otherLbl) otherLbl.classList.remove('checked');
         if (activeMode === 2) enqueuePacket(8 + otherIdx, linkValues[otherIdx], linkMasks[otherIdx]);
@@ -283,22 +290,25 @@
       linkMasks[idx] &= ~(1 << bit);
     }
 
-    const lbl = document.getElementById(`lbl_l${idx}_b${bit}`);
-    if (lbl) lbl.classList.toggle('checked', isChecked);
+    var lbl = document.getElementById('lbl_l' + idx + '_b' + bit);
+    if (lbl) {
+      if (isChecked) lbl.classList.add('checked');
+      else lbl.classList.remove('checked');
+    }
     if (activeMode === 2) enqueuePacket(8 + idx, linkValues[idx], linkMasks[idx]);
   }
 
   function switchMode(newMode) {
     if (activeMode === newMode) return;
     if (activeMode === 1) {
-      for (let ch = 0; ch < 8; ch++) {
+      for (var ch = 0; ch < 8; ch++) {
         chValues[ch] = 0;
         document.getElementById('ch_slider_' + ch).value = 0;
         document.getElementById('ch_val_' + ch).textContent = '0';
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
-      for (let idx = 0; idx < 2; idx++) {
+      for (var idx = 0; idx < 2; idx++) {
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
@@ -314,14 +324,14 @@
 
   function blackout() {
     if (activeMode === 1) {
-      for (let ch = 0; ch < 8; ch++) {
+      for (var ch = 0; ch < 8; ch++) {
         chValues[ch] = 0;
         document.getElementById('ch_slider_' + ch).value = 0;
         document.getElementById('ch_val_' + ch).textContent = '0';
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
-      for (let idx = 0; idx < 2; idx++) {
+      for (var idx = 0; idx < 2; idx++) {
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
@@ -331,8 +341,8 @@
   }
 
   function setUiConnected(deviceName) {
-    const btn = document.getElementById('connectBtn');
-    const tag = document.getElementById('devTag');
+    var btn = document.getElementById('connectBtn');
+    var tag = document.getElementById('devTag');
     btn.textContent = 'Conectado';
     btn.classList.remove('disconnected');
     btn.classList.add('connected');
@@ -341,8 +351,8 @@
 
   function setUiDisconnected(hasSavedDevice) {
     bleChar = null;
-    const btn = document.getElementById('connectBtn');
-    const tag = document.getElementById('devTag');
+    var btn = document.getElementById('connectBtn');
+    var tag = document.getElementById('devTag');
     btn.classList.remove('connected');
     if (hasSavedDevice) {
       btn.textContent = 'Reconectar';
@@ -359,72 +369,78 @@
     setUiDisconnected(Boolean(pairedDevice));
   }
 
-  async function connectToSavedDevice() {
-    if (!pairedDevice || isConnecting) return false;
+  function connectToSavedDevice() {
+    if (!pairedDevice || isConnecting) return Promise.resolve(false);
     if (pairedDevice.gatt && pairedDevice.gatt.connected && bleChar) {
       setUiConnected(pairedDevice.name);
-      return true;
+      return Promise.resolve(true);
     }
     isConnecting = true;
-    const btn = document.getElementById('connectBtn');
-    btn.textContent = 'Conectando...';
-    try {
-      const server = await pairedDevice.gatt.connect();
-      const service = await server.getPrimaryService(0xFFE0);
-      bleChar = await service.getCharacteristic(0xFFE1);
+    document.getElementById('connectBtn').textContent = 'Conectando...';
+    return pairedDevice.gatt.connect().then(function(server) {
+      return server.getPrimaryService(0xFFE0);
+    }).then(function(service) {
+      return service.getCharacteristic(0xFFE1);
+    }).then(function(ch) {
+      bleChar = ch;
+      isConnecting = false;
       setUiConnected(pairedDevice.name);
       requestWakeLock();
       return true;
-    } catch (e) {
+    }).catch(function(e) {
       console.warn('Reconexión automática fallida:', e);
+      isConnecting = false;
       setUiDisconnected(true);
       return false;
-    } finally {
-      isConnecting = false;
-    }
+    });
   }
 
-  async function handleConnectBtn() {
+  function handleConnectBtn() {
     toggleFullScreen(true);
     requestWakeLock();
 
-    // Si ya tenemos el dispositivo guardado de esta sesión, reconecta directo sin escanear
     if (pairedDevice) {
-      const ok = await connectToSavedDevice();
-      if (ok) return;
+      connectToSavedDevice().then(function(ok) {
+        if (!ok) scanAndConnect();
+      });
+      return;
     }
+    scanAndConnect();
+  }
 
+  function scanAndConnect() {
     if (!navigator.bluetooth) {
       alert('Usa Bluefy en iOS/iPadOS o Chrome en Android/PC para conectar por Bluetooth.');
       return;
     }
-    try {
-      isConnecting = true;
-      const device = await navigator.bluetooth.requestDevice({
-        filters: [{ services: [0xFFE0] }]
-      });
+    isConnecting = true;
+    navigator.bluetooth.requestDevice({
+      filters: [{ services: [0xFFE0] }]
+    }).then(function(device) {
       if (pairedDevice) {
         pairedDevice.removeEventListener('gattserverdisconnected', onDeviceDisconnected);
       }
       pairedDevice = device;
       pairedDevice.addEventListener('gattserverdisconnected', onDeviceDisconnected);
-
-      const server = await pairedDevice.gatt.connect();
-      const service = await server.getPrimaryService(0xFFE0);
-      bleChar = await service.getCharacteristic(0xFFE1);
+      return pairedDevice.gatt.connect();
+    }).then(function(server) {
+      return server.getPrimaryService(0xFFE0);
+    }).then(function(service) {
+      return service.getCharacteristic(0xFFE1);
+    }).then(function(ch) {
+      bleChar = ch;
+      isConnecting = false;
       setUiConnected(pairedDevice.name);
-    } catch (err) {
+    }).catch(function(err) {
+      isConnecting = false;
       if (err && err.name !== 'NotFoundError') {
         alert('Error BLE: ' + err);
       }
       setUiDisconnected(Boolean(pairedDevice));
-    } finally {
-      isConnecting = false;
-    }
+    });
   }
 
-  // Reconexión automática al volver de segundo plano o desbloquear pantalla
-  document.addEventListener('visibilitychange', () => {
+  document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') {
       requestWakeLock();
       if (pairedDevice && (!pairedDevice.gatt || !pairedDevice.gatt.connected || !bleChar)) {
@@ -433,42 +449,48 @@
     }
   });
 
-  function toggleFullScreen(forceEnter = false) {
+  function toggleFullScreen(forceEnter) {
     if (isIOS) return;
-    const el = document.documentElement;
+    var el = document.documentElement;
     if (!document.fullscreenElement) {
-      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
     } else if (!forceEnter) {
-      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if (document.exitFullscreen) document.exitFullscreen().catch(function() {});
     }
   }
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
   }
 
-  async function checkForUpdate() {
-    try {
-      const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.version && data.version !== LOCAL_VERSION) {
-        document.getElementById('updateText').textContent = `Versión ${data.version} disponible`;
-        document.getElementById('updateBanner').classList.add('show');
+  function checkForUpdate() {
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res) { return res.ok ? res.json() : null; })
+      .then(function(data) {
+        if (data && data.version && data.version !== LOCAL_VERSION) {
+          document.getElementById('updateText').textContent = 'Versión ' + data.version + ' disponible';
+          document.getElementById('updateBanner').classList.add('show');
+        }
+      })
+      .catch(function() {});
+  }
+
+  function applyUpdate() {
+    var cleanCaches = ('caches' in window)
+      ? caches.keys().then(function(keys) {
+          return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+        })
+      : Promise.resolve();
+
+    cleanCaches.then(function() {
+      if ('serviceWorker' in navigator) {
+        return navigator.serviceWorker.getRegistrations().then(function(regs) {
+          return Promise.all(regs.map(function(r) { return r.unregister(); }));
+        });
       }
-    } catch (_) {}
-  }
-
-  async function applyUpdate() {
-    if ('caches' in window) {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    }
-    if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    }
-    window.location.reload();
+    }).then(function() {
+      window.location.href = window.location.pathname + '?v=' + Date.now();
+    });
   }
 
   checkForUpdate();
