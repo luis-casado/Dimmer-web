@@ -5,132 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#121212">
-<title>MCXW23 DMX512</title>
+<meta name="apple-mobile-web-app-title" content="DMX512">
+<meta name="theme-color" content="#0d0d0f">
+<title>DMX512</title>
 <style>
   :root {
-    --bg: #121212;
-    --card: #1e1e1e;
+    --bg: #0d0d0f;
+    --card: #18181c;
+    --card-border: #2a2a30;
     --accent: #ff9100;
     --blue: #2979ff;
     --green: #00c853;
-    --red: #d50000;
-    --text: #ffffff;
+    --red: #ff3d00;
+    --text: #f5f5f7;
+    --muted: #8e8e93;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow-x: hidden;
-    user-select: none;
-    -webkit-user-select: none;
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
+    overscroll-behavior: none;
   }
   body {
-    padding-top: max(12px, env(safe-area-inset-top));
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
-    display: flex;
-    flex-direction: column;
+    padding: calc(10px + env(safe-area-inset-top))
+             calc(14px + env(safe-area-inset-right))
+             calc(18px + env(safe-area-inset-bottom))
+             calc(14px + env(safe-area-inset-left));
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 1100px; margin: 0 auto;
   }
-  #bluefyBanner, #updateBanner {
-    display: none;
-    padding: 10px 12px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  #updateBanner {
+    display: none; background: #004d25; border: 1px solid #00c853;
+    color: #fff; padding: 10px 14px; border-radius: 12px;
+    font-size: 14px; align-items: center; justify-content: space-between; gap: 10px;
   }
-  #bluefyBanner { background: #ff6d00; color: #000; }
-  #updateBanner { background: #00c853; color: #000; }
-  #bluefyBanner button, #updateBanner button {
-    background: #000;
-    color: #fff;
-    padding: 6px 12px;
-    font-size: 13px;
-    border-radius: 6px;
-    white-space: nowrap;
+  #updateBanner.show { display: flex; }
+  #updateBanner button {
+    background: #00c853; color: #000; border: none; padding: 8px 14px;
+    border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
   }
   .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--card-border);
+    padding: 10px 14px; border-radius: 14px; gap: 8px;
   }
   .title-wrap { display: flex; flex-direction: column; }
-  .title-wrap strong { font-size: 18px; letter-spacing: 0.5px; }
-  .title-wrap small { font-size: 11px; color: #9e9e9e; }
-  .actions { display: flex; gap: 6px; align-items: center; }
-  button {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #fff;
-    transition: opacity 0.15s;
+  .title-wrap strong { font-size: 17px; letter-spacing: 0.4px; }
+  .dev-tag { font-size: 11px; color: var(--muted); }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 14px;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer;
   }
-  button:active { opacity: 0.75; }
-  .icon-btn { background: #2c2c2c; padding: 10px 11px; font-size: 14px; }
-  #blackoutBtn { background: var(--red); }
-  #connectBtn { background: var(--blue); }
-  #connectBtn.connected { background: var(--green); color: #000; }
+  .btn:active { transform: scale(0.97); }
+  .btn-connect { background: var(--blue); }
+  .btn-connect.connected { background: var(--green); color: #000; }
+  .btn-connect.disconnected { background: var(--red); color: #fff; }
+  .btn-blackout { background: #2c2c32; color: #ff5252; border: 1px solid #3d2424; }
+  .btn-icon { background: #2c2c32; padding: 10px 11px; font-size: 15px; }
+  .ios-hide { display: inline-flex; }
+  body.is-ios .ios-hide { display: none !important; }
 
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-  .tab { flex: 1; background: #262626; color: #bbb; padding: 11px; font-size: 14px; }
-  .tab.active { background: var(--accent); color: #000; }
-
-  .screen {
-    display: none;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    flex: 1;
-    align-content: start;
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    flex: 1; background: var(--card); border: 1px solid var(--card-border);
+    color: var(--muted); padding: 11px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; text-align: center; cursor: pointer;
   }
+  .tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  .screen { display: none; grid-template-columns: 1fr; gap: 10px; }
   .screen.active { display: grid; }
-
-  @media (min-width: 700px), (orientation: landscape) and (min-width: 600px) {
-    .screen.active { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 700px) {
+    .screen.active { grid-template-columns: 1fr 1fr; gap: 12px; }
   }
 
-  .fader-row {
-    background: var(--card);
-    padding: 11px 14px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid #2a2a2a;
+  .fader-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .fader-row label { width: 58px; font-size: 14px; font-weight: 700; color: #e0e0e0; }
-  .fader-row input[type=range] { flex: 1; height: 32px; accent-color: var(--accent); cursor: pointer; }
-  .fader-row span {
-    width: 36px;
-    text-align: right;
-    font-size: 15px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  .fader-top { display: flex; align-items: center; gap: 12px; }
+  .ch-label { width: 52px; font-size: 14px; font-weight: 700; color: #e5e5ea; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    flex: 1; height: 32px; background: transparent; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 10px; border-radius: 5px; background: #2c2c34;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); margin-top: -8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .ch-val {
+    width: 38px; text-align: right; font-size: 16px;
+    font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+
+  .cb-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    padding-top: 4px; border-top: 1px solid #25252b;
+  }
+  @media (min-width: 480px) {
+    .cb-grid { grid-template-columns: repeat(8, 1fr); }
+  }
+  .cb-item {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    background: #232329; border: 1px solid #32323a; border-radius: 8px;
+    padding: 6px 4px; font-size: 12px; font-weight: 700; color: var(--muted);
+    cursor: pointer;
+  }
+  .cb-item input { display: none; }
+  .cb-item.checked {
+    background: rgba(255, 145, 0, 0.2);
+    border-color: var(--accent);
     color: var(--accent);
   }
 </style>
 </head>
 <body>
-
-<div id="bluefyBanner">
-  <span>Para usar Bluetooth en iOS, abre esta web en Bluefy</span>
-  <button onclick="openInBluefy()">Abrir Bluefy</button>
-</div>
 
 <div id="updateBanner">
   <span id="updateText">Nueva versión disponible</span>
@@ -139,206 +136,342 @@
 
 <div class="top-bar">
   <div class="title-wrap">
-    <strong>DMX512 BLE</strong>
-    <small id="versionLabel">v1.0 • Caché local</small>
+    <strong>DMX512</strong>
+    <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
   <div class="actions">
-    <button id="fsBtn" class="icon-btn" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
-    <button id="blackoutBtn" onclick="blackout()">Blackout</button>
-    <button id="connectBtn" onclick="connectBLE()">Conectar</button>
+    <button class="btn btn-blackout" onclick="blackout()">Blackout</button>
+    <button id="connectBtn" class="btn btn-connect" onclick="handleConnectBtn()">Conectar</button>
+    <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
   </div>
 </div>
 
 <div class="tabs">
-  <button id="tab1" class="tab active" onclick="showScreen(1)">Pantalla 1 (8 Canales)</button>
-  <button id="tab2" class="tab" onclick="showScreen(2)">Pantalla 2 (10 Canales)</button>
+  <button id="tab1" class="tab active" onclick="switchMode(1)">Modo Individual (CH0–CH7)</button>
+  <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0–LINK1)</button>
 </div>
 
 <div id="screen1" class="screen active"></div>
 <div id="screen2" class="screen"></div>
 
 <script>
-  // =========================================================================
-  // CAMBIA ESTE NÚMERO AQUÍ Y EN version.json CUANDO SUBAS CAMBIOS A GITHUB
-  // =========================================================================
-  const LOCAL_VERSION = '1.0';
-  const STORAGE_KEY   = 'dmx512_cached_html';
-  const VERSION_KEY   = 'dmx512_cached_ver';
+  const LOCAL_VERSION = '1.6';
+  const HEADER_BYTE = 0x55;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) document.body.classList.add('is-ios');
 
+  let pairedDevice = null;
   let bleChar = null;
-  let pendingNewHtml = null;
-  let pendingNewVersion = null;
-  const pendingValues = {};
-  const inFlight = {};
+  let isConnecting = false;
+  let activeMode = 1;
+  let wakeLock = null;
 
-  (function initApp() {
-    document.getElementById('versionLabel').textContent = 'v' + LOCAL_VERSION + ' • Listo al instante';
+  const chValues = new Array(8).fill(0);
+  const linkValues = [0, 0];
+  const linkMasks = [0, 0];
 
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (isIOS && !navigator.bluetooth) {
-      document.getElementById('bluefyBanner').style.display = 'flex';
-    }
-    if (document.fullscreenElement || window.navigator.standalone) {
-      document.getElementById('fsBtn').style.display = 'none';
-    }
+  const pendingPackets = new Map();
+  let isWriting = false;
 
-    // Guarda la copia actual en caché local tras cargar instantáneamente
+  // Bloqueo de reposo de pantalla mientras se usa la consola
+  async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
     try {
-      localStorage.setItem(VERSION_KEY, LOCAL_VERSION);
-      localStorage.setItem(STORAGE_KEY, document.documentElement.outerHTML);
-    } catch (e) {}
+      wakeLock = await navigator.wakeLock.request('screen');
+    } catch (_) {}
+  }
 
-    // Comprueba en segundo plano si version.json en GitHub tiene un número distinto
-    checkForRemoteUpdate();
-  })();
+  function buildPacket(cmd, val, extra) {
+    const crc = (HEADER_BYTE + cmd + val + extra) & 0xFF;
+    return new Uint8Array([HEADER_BYTE, cmd, val, extra, crc]);
+  }
 
-  async function checkForRemoteUpdate() {
-    if (!navigator.onLine || window.location.protocol === 'file:') return;
+  function enqueuePacket(cmd, val, extra) {
+    pendingPackets.set(cmd, buildPacket(cmd, val, extra));
+    processQueue();
+  }
+
+  async function processQueue() {
+    if (isWriting || !bleChar || pendingPackets.size === 0) return;
+    isWriting = true;
+    const [cmd, packet] = pendingPackets.entries().next().value;
+    pendingPackets.delete(cmd);
     try {
-      const resp = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!resp.ok) return;
-      const data = await resp.json();
-      if (data.version && data.version !== LOCAL_VERSION) {
-        // Solo descarga index.html de la web si la versión ha cambiado
-        const htmlResp = await fetch('index.html?v=' + encodeURIComponent(data.version), { cache: 'no-store' });
-        if (htmlResp.ok) {
-          pendingNewHtml = await htmlResp.text();
-          pendingNewVersion = data.version;
-          localStorage.setItem(STORAGE_KEY, pendingNewHtml);
-          localStorage.setItem(VERSION_KEY, pendingNewVersion);
-          document.getElementById('updateText').textContent = 'Nueva versión v' + data.version + ' descargada';
-          document.getElementById('updateBanner').style.display = 'flex';
-        }
-      }
+      await bleChar.writeValueWithoutResponse(packet);
     } catch (e) {
-      // Sin conexión o sin version.json: sigue funcionando desde caché sin descargar nada
+      console.error('BLE write error:', e);
+    } finally {
+      isWriting = false;
+      if (pendingPackets.size > 0) processQueue();
     }
   }
 
-  function applyUpdate() {
-    if (pendingNewHtml) {
-      document.open();
-      document.write(pendingNewHtml);
-      document.close();
-    } else {
-      window.location.reload();
-    }
-  }
-
-  function openInBluefy() {
-    window.location.href = 'bluefy://open?url=' + encodeURIComponent(window.location.href);
-  }
-
-  function toggleFullScreen() {
-    const el = document.documentElement;
-    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-    } else {
-      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    }
-  }
-
-  function createSliders(containerId, startCh, count) {
-    const container = document.getElementById(containerId);
-    for (let i = 0; i < count; i++) {
-      const ch = startCh + i;
-      const row = document.createElement('div');
-      row.className = 'fader-row';
-      row.innerHTML = `
-        <label>CH ${ch}</label>
-        <input id="slider_${ch}" type="range" min="0" max="255" value="0" oninput="onSlide(${ch}, this.value)">
-        <span id="val_${ch}">0</span>
+  function createIndividualSliders() {
+    const container = document.getElementById('screen1');
+    for (let ch = 0; ch < 8; ch++) {
+      const card = document.createElement('div');
+      card.className = 'fader-card';
+      card.innerHTML = `
+        <div class="fader-top">
+          <div class="ch-label">CH${ch}</div>
+          <input id="ch_slider_${ch}" type="range" min="0" max="100" value="0" oninput="onChSlide(${ch}, this.value)">
+          <div class="ch-val" id="ch_val_${ch}">0</div>
+        </div>
       `;
-      container.appendChild(row);
+      container.appendChild(card);
     }
   }
 
-  createSliders('screen1', 1, 8);
-  createSliders('screen2', 9, 10);
-
-  function showScreen(num) {
-    document.getElementById('screen1').classList.toggle('active', num === 1);
-    document.getElementById('screen2').classList.toggle('active', num === 2);
-    document.getElementById('tab1').classList.toggle('active', num === 1);
-    document.getElementById('tab2').classList.toggle('active', num === 2);
-  }
-
-  async function connectBLE() {
-    if (!navigator.bluetooth) {
-      openInBluefy();
-      return;
-    }
-    try {
-      const device = await navigator.bluetooth.requestDevice({
-        filters: [{ services: [0xFFE0] }]
-      });
-      device.addEventListener('gattserverdisconnected', () => {
-        bleChar = null;
-        const btn = document.getElementById('connectBtn');
-        btn.textContent = 'Conectar';
-        btn.classList.remove('connected');
-      });
-
-      const server = await device.gatt.connect();
-      const service = await server.getPrimaryService(0xFFE0);
-      bleChar = await service.getCharacteristic(0xFFE1);
-
-      const btn = document.getElementById('connectBtn');
-      btn.textContent = 'Conectado';
-      btn.classList.add('connected');
-
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        toggleFullScreen();
+  function createLinkSliders() {
+    const container = document.getElementById('screen2');
+    for (let idx = 0; idx < 2; idx++) {
+      const card = document.createElement('div');
+      card.className = 'fader-card';
+      let cbs = '';
+      for (let bit = 0; bit < 8; bit++) {
+        cbs += `
+          <label class="cb-item" id="lbl_l${idx}_b${bit}">
+            <input type="checkbox" id="cb_l${idx}_b${bit}" onchange="onLinkCheck(${idx}, ${bit}, this.checked)">
+            CH${bit}
+          </label>
+        `;
       }
-    } catch (err) {
-      if (err.name !== 'NotFoundError') {
-        alert('Error BLE: ' + err.message);
-      }
+      card.innerHTML = `
+        <div class="fader-top">
+          <div class="ch-label">LINK${idx}</div>
+          <input id="link_slider_${idx}" type="range" min="0" max="100" value="0" oninput="onLinkSlide(${idx}, this.value)">
+          <div class="ch-val" id="link_val_${idx}">0</div>
+        </div>
+        <div class="cb-grid">${cbs}</div>
+      `;
+      container.appendChild(card);
     }
   }
 
-  function onSlide(channel, rawVal) {
+  createIndividualSliders();
+  createLinkSliders();
+
+  function onChSlide(ch, rawVal) {
     const val = parseInt(rawVal, 10);
-    document.getElementById('val_' + channel).textContent = val;
-    queuePacket(channel, val);
+    chValues[ch] = val;
+    document.getElementById('ch_val_' + ch).textContent = val;
+    if (activeMode === 1) enqueuePacket(ch, val, 0x00);
   }
 
-  async function queuePacket(channel, val) {
-    if (!bleChar) return;
-    pendingValues[channel] = val;
-    if (inFlight[channel]) return;
+  function onLinkSlide(idx, rawVal) {
+    const val = parseInt(rawVal, 10);
+    linkValues[idx] = val;
+    document.getElementById('link_val_' + idx).textContent = val;
+    if (activeMode === 2) enqueuePacket(8 + idx, val, linkMasks[idx]);
+  }
 
-    inFlight[channel] = true;
-    while (pendingValues[channel] !== undefined) {
-      const nextVal = pendingValues[channel];
-      delete pendingValues[channel];
-      try {
-        await bleChar.writeValueWithoutResponse(new Uint8Array([channel, nextVal]));
-      } catch (e) {
-        console.error(e);
-        break;
+  function onLinkCheck(idx, bit, isChecked) {
+    const otherIdx = idx === 0 ? 1 : 0;
+
+    if (isChecked) {
+      if ((linkMasks[otherIdx] & (1 << bit)) !== 0) {
+        linkMasks[otherIdx] &= ~(1 << bit);
+        const otherCb = document.getElementById(`cb_l${otherIdx}_b${bit}`);
+        const otherLbl = document.getElementById(`lbl_l${otherIdx}_b${bit}`);
+        if (otherCb) otherCb.checked = false;
+        if (otherLbl) otherLbl.classList.remove('checked');
+        if (activeMode === 2) enqueuePacket(8 + otherIdx, linkValues[otherIdx], linkMasks[otherIdx]);
+      }
+      linkMasks[idx] |= (1 << bit);
+    } else {
+      linkMasks[idx] &= ~(1 << bit);
+    }
+
+    const lbl = document.getElementById(`lbl_l${idx}_b${bit}`);
+    if (lbl) lbl.classList.toggle('checked', isChecked);
+    if (activeMode === 2) enqueuePacket(8 + idx, linkValues[idx], linkMasks[idx]);
+  }
+
+  function switchMode(newMode) {
+    if (activeMode === newMode) return;
+    if (activeMode === 1) {
+      for (let ch = 0; ch < 8; ch++) {
+        chValues[ch] = 0;
+        document.getElementById('ch_slider_' + ch).value = 0;
+        document.getElementById('ch_val_' + ch).textContent = '0';
+        enqueuePacket(ch, 0, 0x00);
+      }
+    } else {
+      for (let idx = 0; idx < 2; idx++) {
+        linkValues[idx] = 0;
+        document.getElementById('link_slider_' + idx).value = 0;
+        document.getElementById('link_val_' + idx).textContent = '0';
+        enqueuePacket(8 + idx, 0, linkMasks[idx]);
       }
     }
-    inFlight[channel] = false;
+    activeMode = newMode;
+    document.getElementById('screen1').classList.toggle('active', newMode === 1);
+    document.getElementById('screen2').classList.toggle('active', newMode === 2);
+    document.getElementById('tab1').classList.toggle('active', newMode === 1);
+    document.getElementById('tab2').classList.toggle('active', newMode === 2);
   }
 
   function blackout() {
-    for (let ch = 1; ch <= 18; ch++) {
-      const slider = document.getElementById('slider_' + ch);
-      if (slider) slider.value = 0;
-      const label = document.getElementById('val_' + ch);
-      if (label) label.textContent = '0';
-      queuePacket(ch, 0);
+    if (activeMode === 1) {
+      for (let ch = 0; ch < 8; ch++) {
+        chValues[ch] = 0;
+        document.getElementById('ch_slider_' + ch).value = 0;
+        document.getElementById('ch_val_' + ch).textContent = '0';
+        enqueuePacket(ch, 0, 0x00);
+      }
+    } else {
+      for (let idx = 0; idx < 2; idx++) {
+        linkValues[idx] = 0;
+        document.getElementById('link_slider_' + idx).value = 0;
+        document.getElementById('link_val_' + idx).textContent = '0';
+        enqueuePacket(8 + idx, 0, linkMasks[idx]);
+      }
     }
   }
 
-  // Service Worker real: sirve siempre desde caché instantáneamente y solo actualiza si se pide
-  if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+  function setUiConnected(deviceName) {
+    const btn = document.getElementById('connectBtn');
+    const tag = document.getElementById('devTag');
+    btn.textContent = 'Conectado';
+    btn.classList.remove('disconnected');
+    btn.classList.add('connected');
+    tag.textContent = deviceName || 'Dispositivo BLE';
   }
+
+  function setUiDisconnected(hasSavedDevice) {
+    bleChar = null;
+    const btn = document.getElementById('connectBtn');
+    const tag = document.getElementById('devTag');
+    btn.classList.remove('connected');
+    if (hasSavedDevice) {
+      btn.textContent = 'Reconectar';
+      btn.classList.add('disconnected');
+      tag.textContent = (pairedDevice && pairedDevice.name ? pairedDevice.name : 'BLE') + ' (desconectado)';
+    } else {
+      btn.textContent = 'Conectar';
+      btn.classList.remove('disconnected');
+      tag.textContent = 'Sin conexión';
+    }
+  }
+
+  function onDeviceDisconnected() {
+    setUiDisconnected(Boolean(pairedDevice));
+  }
+
+  async function connectToSavedDevice() {
+    if (!pairedDevice || isConnecting) return false;
+    if (pairedDevice.gatt && pairedDevice.gatt.connected && bleChar) {
+      setUiConnected(pairedDevice.name);
+      return true;
+    }
+    isConnecting = true;
+    const btn = document.getElementById('connectBtn');
+    btn.textContent = 'Conectando...';
+    try {
+      const server = await pairedDevice.gatt.connect();
+      const service = await server.getPrimaryService(0xFFE0);
+      bleChar = await service.getCharacteristic(0xFFE1);
+      setUiConnected(pairedDevice.name);
+      requestWakeLock();
+      return true;
+    } catch (e) {
+      console.warn('Reconexión automática fallida:', e);
+      setUiDisconnected(true);
+      return false;
+    } finally {
+      isConnecting = false;
+    }
+  }
+
+  async function handleConnectBtn() {
+    toggleFullScreen(true);
+    requestWakeLock();
+
+    // Si ya tenemos el dispositivo guardado de esta sesión, reconecta directo sin escanear
+    if (pairedDevice) {
+      const ok = await connectToSavedDevice();
+      if (ok) return;
+    }
+
+    if (!navigator.bluetooth) {
+      alert('Usa Bluefy en iOS/iPadOS o Chrome en Android/PC para conectar por Bluetooth.');
+      return;
+    }
+    try {
+      isConnecting = true;
+      const device = await navigator.bluetooth.requestDevice({
+        filters: [{ services: [0xFFE0] }]
+      });
+      if (pairedDevice) {
+        pairedDevice.removeEventListener('gattserverdisconnected', onDeviceDisconnected);
+      }
+      pairedDevice = device;
+      pairedDevice.addEventListener('gattserverdisconnected', onDeviceDisconnected);
+
+      const server = await pairedDevice.gatt.connect();
+      const service = await server.getPrimaryService(0xFFE0);
+      bleChar = await service.getCharacteristic(0xFFE1);
+      setUiConnected(pairedDevice.name);
+    } catch (err) {
+      if (err && err.name !== 'NotFoundError') {
+        alert('Error BLE: ' + err);
+      }
+      setUiDisconnected(Boolean(pairedDevice));
+    } finally {
+      isConnecting = false;
+    }
+  }
+
+  // Reconexión automática al volver de segundo plano o desbloquear pantalla
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      requestWakeLock();
+      if (pairedDevice && (!pairedDevice.gatt || !pairedDevice.gatt.connected || !bleChar)) {
+        connectToSavedDevice();
+      }
+    }
+  });
+
+  function toggleFullScreen(forceEnter = false) {
+    if (isIOS) return;
+    const el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    } else if (!forceEnter) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  async function checkForUpdate() {
+    try {
+      const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.version && data.version !== LOCAL_VERSION) {
+        document.getElementById('updateText').textContent = `Versión ${data.version} disponible`;
+        document.getElementById('updateBanner').classList.add('show');
+      }
+    } catch (_) {}
+  }
+
+  async function applyUpdate() {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    window.location.reload();
+  }
+
+  checkForUpdate();
 </script>
 </body>
 </html>
