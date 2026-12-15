@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DIMMER">
 <meta name="theme-color" content="#0d0d0f">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>DIMMER</title>
 <style>
   :root {
@@ -33,7 +36,7 @@
              calc(18px + env(safe-area-inset-bottom))
              calc(14px + env(safe-area-inset-left));
     display: flex; flex-direction: column; gap: 12px;
-    max-width: 1100px; margin: 0 auto;
+    max-width: 900px; margin: 0 auto;
   }
   #updateBanner {
     display: none; background: #004d25; border: 1px solid #00c853;
@@ -75,48 +78,47 @@
   }
   .tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
 
-  .screen { display: none; grid-template-columns: 1fr; gap: 10px; }
-  .screen.active { display: grid; }
-  @media (min-width: 700px) {
-    .screen.active { grid-template-columns: 1fr 1fr; gap: 12px; }
-  }
+  .screen { display: none; width: 100%; }
+  .screen.active { display: block; }
 
   .fader-card {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
     background: var(--card); border: 1px solid var(--card-border);
     border-radius: 14px; padding: 12px 14px;
-    display: flex; flex-direction: column; gap: 10px;
   }
-  .fader-top { display: flex; align-items: center; gap: 12px; }
-  .ch-label { width: 52px; font-size: 14px; font-weight: 700; color: #e5e5ea; }
+  .fader-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .ch-label { width: 52px; font-size: 14px; font-weight: 700; color: #e5e5ea; flex-shrink: 0; }
   input[type=range] {
     -webkit-appearance: none; appearance: none;
-    flex: 1; height: 32px; background: transparent; cursor: pointer;
+    flex: 1; width: 100%; height: 34px; background: transparent; cursor: pointer;
   }
   input[type=range]::-webkit-slider-runnable-track {
     height: 10px; border-radius: 5px; background: #2c2c34;
   }
   input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none; appearance: none;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--accent); margin-top: -8px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); margin-top: -9px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   .ch-val {
     width: 38px; text-align: right; font-size: 16px;
-    font-weight: 700; font-variant-numeric: tabular-nums;
+    font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0;
   }
 
   .cb-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    padding-top: 4px; border-top: 1px solid #25252b;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid #25252b;
   }
-  @media (min-width: 480px) {
+  @media (min-width: 560px) {
     .cb-grid { grid-template-columns: repeat(8, 1fr); }
   }
   .cb-item {
     display: flex; align-items: center; justify-content: center; gap: 4px;
     background: #232329; border: 1px solid #32323a; border-radius: 8px;
-    padding: 6px 4px; font-size: 12px; font-weight: 700; color: var(--muted);
+    padding: 8px 4px; font-size: 12px; font-weight: 700; color: var(--muted);
     cursor: pointer;
   }
   .cb-item input { display: none; }
@@ -200,7 +202,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '1.8';
+  var LOCAL_VERSION = '2.0';
   var HEADER_BYTE = 0x55;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -459,8 +461,13 @@
     }
   }
 
+  // Limpiar cualquier Service Worker antiguo que estuviera bloqueando la actualización
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      for (var i = 0; i < regs.length; i++) {
+        regs[i].unregister();
+      }
+    }).catch(function() {});
   }
 
   function checkForUpdate() {
@@ -483,12 +490,6 @@
       : Promise.resolve();
 
     cleanCaches.then(function() {
-      if ('serviceWorker' in navigator) {
-        return navigator.serviceWorker.getRegistrations().then(function(regs) {
-          return Promise.all(regs.map(function(r) { return r.unregister(); }));
-        });
-      }
-    }).then(function() {
       window.location.href = window.location.pathname + '?v=' + Date.now();
     });
   }
