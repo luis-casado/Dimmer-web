@@ -13,10 +13,11 @@
 <title>DIMMER</title>
 <style>
   :root {
-    --bg: #0d0d0f;
-    --card: #18181c;
-    --card-border: #2a2a30;
+    --bg: #0f1013;
+    --card: #17181d;
+    --card-border: #262830;
     --accent: #ff9100;
+    --accent-glow: rgba(255, 145, 0, 0.55);
     --blue: #2979ff;
     --green: #00c853;
     --red: #ff3d00;
@@ -50,11 +51,14 @@
   }
   .top-bar {
     display: flex; justify-content: space-between; align-items: center;
-    background: var(--card); border: 1px solid var(--card-border);
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
     padding: 10px 14px; border-radius: 14px; gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   }
   .title-wrap { display: flex; flex-direction: column; }
-  .title-wrap strong { font-size: 17px; letter-spacing: 0.4px; }
+  .title-wrap strong { font-size: 17px; letter-spacing: 0.6px; }
   .dev-tag { font-size: 11px; color: var(--muted); }
   .actions { display: flex; gap: 8px; align-items: center; }
   .btn {
@@ -65,18 +69,24 @@
   .btn-connect { background: var(--blue); }
   .btn-connect.connected { background: var(--green); color: #000; }
   .btn-connect.disconnected { background: var(--red); color: #fff; }
-  .btn-blackout { background: #2c2c32; color: #ff5252; border: 1px solid #3d2424; }
-  .btn-icon { background: #2c2c32; padding: 10px 11px; font-size: 15px; }
+  .btn-blackout { background: #26272e; color: #ff5252; border: 1px solid #3d2424; }
+  .btn-icon { background: #26272e; padding: 10px 11px; font-size: 15px; }
   .ios-hide { display: inline-flex; }
   body.is-ios .ios-hide { display: none !important; }
 
   .tabs { display: flex; gap: 8px; }
   .tab {
-    flex: 1; background: var(--card); border: 1px solid var(--card-border);
+    flex: 1;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
     color: var(--muted); padding: 11px; border-radius: 12px;
     font-size: 14px; font-weight: 700; text-align: center; cursor: pointer;
   }
-  .tab.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .tab.active {
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
+    color: #000; border-color: #ffb74d;
+    box-shadow: 0 2px 10px rgba(255, 145, 0, 0.3);
+  }
 
   .screen { display: none; width: 100%; }
   .screen.active { display: block; }
@@ -85,47 +95,186 @@
     display: block;
     width: 100%;
     margin-bottom: 10px;
-    background: var(--card); border: 1px solid var(--card-border);
-    border-radius: 14px; padding: 12px 14px;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
   }
   .fader-top { display: flex; align-items: center; gap: 12px; width: 100%; }
-  .ch-label { width: 52px; font-size: 14px; font-weight: 700; color: #e5e5ea; flex-shrink: 0; }
+  .ch-label {
+    width: 52px; font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+    color: #d1d1d6; flex-shrink: 0;
+  }
+
+  .fader-unit {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 18px;
+    margin-bottom: 4px;
+    pointer-events: none;
+  }
+  .tick {
+    width: 2px;
+    height: 5px;
+    border-radius: 1px;
+    background: #3a3d47;
+    transition: background-color 0.1s, box-shadow 0.1s;
+  }
+  .tick.major { height: 7px; width: 2.5px; }
+  .tick.lit {
+    background: #ffb74d;
+    box-shadow: 0 0 6px #ff9100;
+  }
+
+  .track-wrap {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    display: flex;
+    align-items: center;
+  }
+  .fader-slot {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    height: 8px;
+    border-radius: 4px;
+    background: #08090b;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .fader-glow {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e65100 0%, #ff9100 70%, #ffd54f 100%);
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+
   input[type=range] {
-    -webkit-appearance: none; appearance: none;
-    flex: 1; width: 100%; height: 34px; background: transparent; cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
   }
+  input[type=range]:focus { outline: none; }
+
   input[type=range]::-webkit-slider-runnable-track {
-    height: 10px; border-radius: 5px; background: #2c2c34;
+    height: 8px;
+    background: transparent;
   }
+
   input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--accent); margin-top: -9px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 24px;
+    margin-top: -8px;
+    border-radius: 5px;
+    border: 1px solid #111;
+    background-image:
+      linear-gradient(90deg,
+        transparent 0%, transparent 45%,
+        #ffb74d 46%, #ff9100 50%, #ffb74d 54%,
+        transparent 55%, transparent 100%),
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 2px,
+        rgba(255,255,255,0.06) 2px, rgba(255,255,255,0.06) 5px),
+      linear-gradient(180deg, #4b4f5c 0%, #2a2c34 50%, #1c1e24 100%);
+    box-shadow:
+      0 4px 8px rgba(0,0,0,0.85),
+      inset 0 1px 0 rgba(255,255,255,0.28),
+      inset 0 -1px 0 rgba(0,0,0,0.7);
   }
+
   .ch-val {
-    width: 38px; text-align: right; font-size: 16px;
-    font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0;
+    width: 40px; text-align: right; font-size: 16px;
+    font-weight: 800; font-variant-numeric: tabular-nums;
+    color: #ffb74d;
+    text-shadow: 0 0 8px rgba(255, 145, 0, 0.35);
+    flex-shrink: 0;
   }
 
   .cb-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    margin-top: 10px; padding-top: 8px; border-top: 1px solid #25252b;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #252730;
   }
   @media (min-width: 560px) {
     .cb-grid { grid-template-columns: repeat(8, 1fr); }
   }
   .cb-item {
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    background: #232329; border: 1px solid #32323a; border-radius: 8px;
-    padding: 8px 4px; font-size: 12px; font-weight: 700; color: var(--muted);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 4px 8px 4px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #323540 0%, #202229 55%, #17191f 100%);
+    border: 1px solid #111216;
+    border-top-color: #454957;
+    box-shadow:
+      0 3px 6px rgba(0,0,0,0.75),
+      inset 0 1px 0 rgba(255,255,255,0.14);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #8e929f;
     cursor: pointer;
+    transition: transform 0.06s ease, box-shadow 0.1s ease, background 0.1s ease;
+  }
+  .cb-item:active {
+    transform: translateY(1px);
   }
   .cb-item input { display: none; }
+
+  .cb-led {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background: #0b0c0e;
+    border: 1px solid #1c1e24;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
+    transition: background 0.12s ease, box-shadow 0.12s ease;
+  }
+
   .cb-item.checked {
-    background: rgba(255, 145, 0, 0.2);
-    border-color: var(--accent);
-    color: var(--accent);
+    background: linear-gradient(180deg, #1d1f26 0%, #262932 100%);
+    border-color: #3d2a12;
+    border-top-color: #14151a;
+    box-shadow:
+      inset 0 2px 5px rgba(0,0,0,0.85),
+      0 0 10px rgba(255, 145, 0, 0.22);
+    color: #ffd54f;
+    text-shadow: 0 0 8px rgba(255, 145, 0, 0.5);
+  }
+  .cb-item.checked .cb-led {
+    background: linear-gradient(90deg, #ff8f00 0%, #ffd54f 50%, #ff8f00 100%);
+    border-color: #ffb74d;
+    box-shadow:
+      0 0 8px #ff9100,
+      0 0 14px rgba(255, 145, 0, 0.8);
   }
 </style>
 </head>
@@ -154,56 +303,69 @@
 </div>
 
 <div id="screen1" class="screen active">
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH0</div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"><div class="ch-val" id="ch_val_0">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH1</div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"><div class="ch-val" id="ch_val_1">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH2</div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"><div class="ch-val" id="ch_val_2">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH3</div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"><div class="ch-val" id="ch_val_3">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH4</div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"><div class="ch-val" id="ch_val_4">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH5</div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"><div class="ch-val" id="ch_val_5">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH6</div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"><div class="ch-val" id="ch_val_6">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH7</div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"><div class="ch-val" id="ch_val_7">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH0</div><div class="fader-unit"><div class="ticks" id="ch_ticks_0"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_0"></div></div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"></div></div><div class="ch-val" id="ch_val_0">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH1</div><div class="fader-unit"><div class="ticks" id="ch_ticks_1"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_1"></div></div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"></div></div><div class="ch-val" id="ch_val_1">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH2</div><div class="fader-unit"><div class="ticks" id="ch_ticks_2"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_2"></div></div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"></div></div><div class="ch-val" id="ch_val_2">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH3</div><div class="fader-unit"><div class="ticks" id="ch_ticks_3"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_3"></div></div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"></div></div><div class="ch-val" id="ch_val_3">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH4</div><div class="fader-unit"><div class="ticks" id="ch_ticks_4"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_4"></div></div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"></div></div><div class="ch-val" id="ch_val_4">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH5</div><div class="fader-unit"><div class="ticks" id="ch_ticks_5"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_5"></div></div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"></div></div><div class="ch-val" id="ch_val_5">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH6</div><div class="fader-unit"><div class="ticks" id="ch_ticks_6"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_6"></div></div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"></div></div><div class="ch-val" id="ch_val_6">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH7</div><div class="fader-unit"><div class="ticks" id="ch_ticks_7"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_7"></div></div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"></div></div><div class="ch-val" id="ch_val_7">0</div></div></div>
 </div>
 
 <div id="screen2" class="screen">
   <div class="fader-card">
     <div class="fader-top">
       <div class="ch-label">LINK0</div>
-      <input id="link_slider_0" type="range" min="0" max="100" value="0" oninput="onLinkSlide(0, this.value)">
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_0"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_0"></div></div>
+          <input id="link_slider_0" type="range" min="0" max="100" value="0" oninput="onLinkSlide(0, this.value)">
+        </div>
+      </div>
       <div class="ch-val" id="link_val_0">0</div>
     </div>
     <div class="cb-grid">
-      <label class="cb-item" id="lbl_l0_b0"><input type="checkbox" id="cb_l0_b0" onchange="onLinkCheck(0, 0, this.checked)">CH0</label>
-      <label class="cb-item" id="lbl_l0_b1"><input type="checkbox" id="cb_l0_b1" onchange="onLinkCheck(0, 1, this.checked)">CH1</label>
-      <label class="cb-item" id="lbl_l0_b2"><input type="checkbox" id="cb_l0_b2" onchange="onLinkCheck(0, 2, this.checked)">CH2</label>
-      <label class="cb-item" id="lbl_l0_b3"><input type="checkbox" id="cb_l0_b3" onchange="onLinkCheck(0, 3, this.checked)">CH3</label>
-      <label class="cb-item" id="lbl_l0_b4"><input type="checkbox" id="cb_l0_b4" onchange="onLinkCheck(0, 4, this.checked)">CH4</label>
-      <label class="cb-item" id="lbl_l0_b5"><input type="checkbox" id="cb_l0_b5" onchange="onLinkCheck(0, 5, this.checked)">CH5</label>
-      <label class="cb-item" id="lbl_l0_b6"><input type="checkbox" id="cb_l0_b6" onchange="onLinkCheck(0, 6, this.checked)">CH6</label>
-      <label class="cb-item" id="lbl_l0_b7"><input type="checkbox" id="cb_l0_b7" onchange="onLinkCheck(0, 7, this.checked)">CH7</label>
+      <label class="cb-item" id="lbl_l0_b0"><input type="checkbox" id="cb_l0_b0" onchange="onLinkCheck(0, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l0_b1"><input type="checkbox" id="cb_l0_b1" onchange="onLinkCheck(0, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l0_b2"><input type="checkbox" id="cb_l0_b2" onchange="onLinkCheck(0, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l0_b3"><input type="checkbox" id="cb_l0_b3" onchange="onLinkCheck(0, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l0_b4"><input type="checkbox" id="cb_l0_b4" onchange="onLinkCheck(0, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l0_b5"><input type="checkbox" id="cb_l0_b5" onchange="onLinkCheck(0, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l0_b6"><input type="checkbox" id="cb_l0_b6" onchange="onLinkCheck(0, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l0_b7"><input type="checkbox" id="cb_l0_b7" onchange="onLinkCheck(0, 7, this.checked)"><span class="cb-led"></span>CH7</label>
     </div>
   </div>
   <div class="fader-card">
     <div class="fader-top">
       <div class="ch-label">LINK1</div>
-      <input id="link_slider_1" type="range" min="0" max="100" value="0" oninput="onLinkSlide(1, this.value)">
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_1"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_1"></div></div>
+          <input id="link_slider_1" type="range" min="0" max="100" value="0" oninput="onLinkSlide(1, this.value)">
+        </div>
+      </div>
       <div class="ch-val" id="link_val_1">0</div>
     </div>
     <div class="cb-grid">
-      <label class="cb-item" id="lbl_l1_b0"><input type="checkbox" id="cb_l1_b0" onchange="onLinkCheck(1, 0, this.checked)">CH0</label>
-      <label class="cb-item" id="lbl_l1_b1"><input type="checkbox" id="cb_l1_b1" onchange="onLinkCheck(1, 1, this.checked)">CH1</label>
-      <label class="cb-item" id="lbl_l1_b2"><input type="checkbox" id="cb_l1_b2" onchange="onLinkCheck(1, 2, this.checked)">CH2</label>
-      <label class="cb-item" id="lbl_l1_b3"><input type="checkbox" id="cb_l1_b3" onchange="onLinkCheck(1, 3, this.checked)">CH3</label>
-      <label class="cb-item" id="lbl_l1_b4"><input type="checkbox" id="cb_l1_b4" onchange="onLinkCheck(1, 4, this.checked)">CH4</label>
-      <label class="cb-item" id="lbl_l1_b5"><input type="checkbox" id="cb_l1_b5" onchange="onLinkCheck(1, 5, this.checked)">CH5</label>
-      <label class="cb-item" id="lbl_l1_b6"><input type="checkbox" id="cb_l1_b6" onchange="onLinkCheck(1, 6, this.checked)">CH6</label>
-      <label class="cb-item" id="lbl_l1_b7"><input type="checkbox" id="cb_l1_b7" onchange="onLinkCheck(1, 7, this.checked)">CH7</label>
+      <label class="cb-item" id="lbl_l1_b0"><input type="checkbox" id="cb_l1_b0" onchange="onLinkCheck(1, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l1_b1"><input type="checkbox" id="cb_l1_b1" onchange="onLinkCheck(1, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l1_b2"><input type="checkbox" id="cb_l1_b2" onchange="onLinkCheck(1, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l1_b3"><input type="checkbox" id="cb_l1_b3" onchange="onLinkCheck(1, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l1_b4"><input type="checkbox" id="cb_l1_b4" onchange="onLinkCheck(1, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l1_b5"><input type="checkbox" id="cb_l1_b5" onchange="onLinkCheck(1, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l1_b6"><input type="checkbox" id="cb_l1_b6" onchange="onLinkCheck(1, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l1_b7"><input type="checkbox" id="cb_l1_b7" onchange="onLinkCheck(1, 7, this.checked)"><span class="cb-led"></span>CH7</label>
     </div>
   </div>
 </div>
 
 <script>
-  var LOCAL_VERSION = '2.0';
+  var LOCAL_VERSION = '2.2';
   var HEADER_BYTE = 0x55;
+  var TOTAL_TICKS = 21;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.body.classList.add('is-ios');
@@ -219,6 +381,39 @@
 
   var pendingQueue = [];
   var isWriting = false;
+
+  function initTicks(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    var html = '';
+    for (var i = 0; i < TOTAL_TICKS; i++) {
+      var cls = (i % 5 === 0) ? 'tick major' : 'tick';
+      html += '<span class="' + cls + '"></span>';
+    }
+    el.innerHTML = html;
+  }
+
+  for (var c = 0; c < 8; c++) initTicks('ch_ticks_' + c);
+  initTicks('link_ticks_0');
+  initTicks('link_ticks_1');
+
+  function updateFaderVisual(prefix, idx, val) {
+    var glow = document.getElementById(prefix + '_glow_' + idx);
+    if (glow) glow.style.width = val + '%';
+
+    var ticksEl = document.getElementById(prefix + '_ticks_' + idx);
+    if (ticksEl) {
+      var spans = ticksEl.children;
+      var activeCount = Math.round((val / 100) * (TOTAL_TICKS - 1));
+      for (var i = 0; i < spans.length; i++) {
+        if (val > 0 && i <= activeCount) {
+          spans[i].classList.add('lit');
+        } else {
+          spans[i].classList.remove('lit');
+        }
+      }
+    }
+  }
 
   function requestWakeLock() {
     if (navigator.wakeLock && navigator.wakeLock.request) {
@@ -265,6 +460,7 @@
     var val = parseInt(rawVal, 10);
     chValues[ch] = val;
     document.getElementById('ch_val_' + ch).textContent = val;
+    updateFaderVisual('ch', ch, val);
     if (activeMode === 1) enqueuePacket(ch, val, 0x00);
   }
 
@@ -272,6 +468,7 @@
     var val = parseInt(rawVal, 10);
     linkValues[idx] = val;
     document.getElementById('link_val_' + idx).textContent = val;
+    updateFaderVisual('link', idx, val);
     if (activeMode === 2) enqueuePacket(8 + idx, val, linkMasks[idx]);
   }
 
@@ -307,6 +504,7 @@
         chValues[ch] = 0;
         document.getElementById('ch_slider_' + ch).value = 0;
         document.getElementById('ch_val_' + ch).textContent = '0';
+        updateFaderVisual('ch', ch, 0);
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
@@ -314,6 +512,7 @@
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
+        updateFaderVisual('link', idx, 0);
         enqueuePacket(8 + idx, 0, linkMasks[idx]);
       }
     }
@@ -330,6 +529,7 @@
         chValues[ch] = 0;
         document.getElementById('ch_slider_' + ch).value = 0;
         document.getElementById('ch_val_' + ch).textContent = '0';
+        updateFaderVisual('ch', ch, 0);
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
@@ -337,6 +537,7 @@
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
+        updateFaderVisual('link', idx, 0);
         enqueuePacket(8 + idx, 0, linkMasks[idx]);
       }
     }
@@ -461,7 +662,6 @@
     }
   }
 
-  // Limpiar cualquier Service Worker antiguo que estuviera bloqueando la actualización
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistrations().then(function(regs) {
       for (var i = 0; i < regs.length; i++) {
