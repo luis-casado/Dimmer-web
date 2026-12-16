@@ -69,6 +69,8 @@
   .btn-connect { background: var(--blue); }
   .btn-connect.connected { background: var(--green); color: #000; }
   .btn-connect.disconnected { background: var(--red); color: #fff; }
+  .btn-scan { background: #26272e; border: 1px solid #383b47; padding: 10px 11px; font-size: 14px; display: none; }
+  .btn-scan.show { display: inline-flex; }
   .btn-blackout { background: #26272e; color: #ff5252; border: 1px solid #3d2424; }
   .btn-icon { background: #26272e; padding: 10px 11px; font-size: 15px; }
   .ios-hide { display: inline-flex; }
@@ -293,6 +295,7 @@
   <div class="actions">
     <button class="btn btn-blackout" onclick="blackout()">Blackout</button>
     <button id="connectBtn" class="btn btn-connect" onclick="handleConnectBtn()">Conectar</button>
+    <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo BLE">&#x1F50D;</button>
     <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
   </div>
 </div>
@@ -363,7 +366,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '2.2';
+  var LOCAL_VERSION = '2.3';
   var HEADER_BYTE = 0x55;
   var TOTAL_TICKS = 21;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -545,25 +548,30 @@
 
   function setUiConnected(deviceName) {
     var btn = document.getElementById('connectBtn');
+    var scanBtn = document.getElementById('scanBtn');
     var tag = document.getElementById('devTag');
     btn.textContent = 'Conectado';
     btn.classList.remove('disconnected');
     btn.classList.add('connected');
+    scanBtn.classList.add('show');
     tag.textContent = deviceName || 'Dispositivo BLE';
   }
 
   function setUiDisconnected(hasSavedDevice) {
     bleChar = null;
     var btn = document.getElementById('connectBtn');
+    var scanBtn = document.getElementById('scanBtn');
     var tag = document.getElementById('devTag');
     btn.classList.remove('connected');
     if (hasSavedDevice) {
       btn.textContent = 'Reconectar';
       btn.classList.add('disconnected');
+      scanBtn.classList.add('show');
       tag.textContent = (pairedDevice && pairedDevice.name ? pairedDevice.name : 'BLE') + ' (desconectado)';
     } else {
       btn.textContent = 'Conectar';
       btn.classList.remove('disconnected');
+      scanBtn.classList.remove('show');
       tag.textContent = 'Sin conexión';
     }
   }
@@ -598,14 +606,13 @@
     });
   }
 
+  // IMPORTANTE PARA CHROME PC:
+  // Llamar a requestDevice() de forma directa y síncrona en el clic,
+  // antes de consumir el "user gesture" con requestFullscreen() o promesas previas.
   function handleConnectBtn() {
-    toggleFullScreen(true);
-    requestWakeLock();
-
     if (pairedDevice) {
-      connectToSavedDevice().then(function(ok) {
-        if (!ok) scanAndConnect();
-      });
+      requestWakeLock();
+      connectToSavedDevice();
       return;
     }
     scanAndConnect();
@@ -620,6 +627,7 @@
     navigator.bluetooth.requestDevice({
       filters: [{ services: [0xFFE0] }]
     }).then(function(device) {
+      requestWakeLock();
       if (pairedDevice) {
         pairedDevice.removeEventListener('gattserverdisconnected', onDeviceDisconnected);
       }
