@@ -418,13 +418,13 @@
 
 <div id="dmxPanel" class="dmx-bar">
   <div class="dmx-info">
-    <span class="dmx-title">DIRECCIÓN BASE DMX512 (10 CH)</span>
-    <span class="dmx-range" id="dmxRangeText">Canales activos: 001 – 010</span>
+    <span class="dmx-title">DIRECCIÓN BASE DMX512 (12 CH)</span>
+    <span class="dmx-range" id="dmxRangeText">Canales activos: 001 – 012</span>
   </div>
   <div class="dmx-controls">
     <button class="dmx-step" onclick="stepDmx(-10)" title="-10">-10</button>
     <button class="dmx-step" onclick="stepDmx(-1)" title="-1">-1</button>
-    <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="503" value="1" onchange="onDmxInputChange(this.value)">
+    <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="501" value="1" onchange="onDmxInputChange(this.value)">
     <button class="dmx-step" onclick="stepDmx(1)" title="+1">+1</button>
     <button class="dmx-step" onclick="stepDmx(10)" title="+10">+10</button>
     <button class="dmx-send" onclick="confirmDmxAddress()">SET</button>
@@ -433,7 +433,7 @@
 
 <div class="tabs">
   <button id="tab1" class="tab active" onclick="switchMode(1)">Modo Individual (CH0–CH7)</button>
-  <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0–LINK1)</button>
+  <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0–LINK3)</button>
 </div>
 
 <div id="screen1" class="screen active">
@@ -494,13 +494,59 @@
       <label class="cb-item" id="lbl_l1_b7"><input type="checkbox" id="cb_l1_b7" onchange="onLinkCheck(1, 7, this.checked)"><span class="cb-led"></span>CH7</label>
     </div>
   </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK2</div><div class="ch-dmx-sub" id="link_dmx_2">DMX 011</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_2"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_2"></div></div>
+          <input id="link_slider_2" type="range" min="0" max="100" value="0" oninput="onLinkSlide(2, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_2">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l2_b0"><input type="checkbox" id="cb_l2_b0" onchange="onLinkCheck(2, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l2_b1"><input type="checkbox" id="cb_l2_b1" onchange="onLinkCheck(2, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l2_b2"><input type="checkbox" id="cb_l2_b2" onchange="onLinkCheck(2, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l2_b3"><input type="checkbox" id="cb_l2_b3" onchange="onLinkCheck(2, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l2_b4"><input type="checkbox" id="cb_l2_b4" onchange="onLinkCheck(2, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l2_b5"><input type="checkbox" id="cb_l2_b5" onchange="onLinkCheck(2, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l2_b6"><input type="checkbox" id="cb_l2_b6" onchange="onLinkCheck(2, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l2_b7"><input type="checkbox" id="cb_l2_b7" onchange="onLinkCheck(2, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK3</div><div class="ch-dmx-sub" id="link_dmx_3">DMX 012</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_3"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_3"></div></div>
+          <input id="link_slider_3" type="range" min="0" max="100" value="0" oninput="onLinkSlide(3, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_3">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l3_b0"><input type="checkbox" id="cb_l3_b0" onchange="onLinkCheck(3, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l3_b1"><input type="checkbox" id="cb_l3_b1" onchange="onLinkCheck(3, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l3_b2"><input type="checkbox" id="cb_l3_b2" onchange="onLinkCheck(3, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l3_b3"><input type="checkbox" id="cb_l3_b3" onchange="onLinkCheck(3, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l3_b4"><input type="checkbox" id="cb_l3_b4" onchange="onLinkCheck(3, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l3_b5"><input type="checkbox" id="cb_l3_b5" onchange="onLinkCheck(3, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l3_b6"><input type="checkbox" id="cb_l3_b6" onchange="onLinkCheck(3, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l3_b7"><input type="checkbox" id="cb_l3_b7" onchange="onLinkCheck(3, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
 </div>
 
 <script>
-  var LOCAL_VERSION = '2.9';
+  var LOCAL_VERSION = '3.0';
   var HEADER_BYTE = 0x55;
-  var CMD_SET_DMX_BASE = 0x0A;
-  var DMX_MAX_BASE = 503; // 10 canales: CH0..CH7 (8) + LINK0..LINK1 (2) -> 503..512
+  var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
+  var DMX_MAX_BASE = 501;      // 12 canales: CH0..CH7 (8) + LINK0..LINK3 (4) -> 501..512
   var TOTAL_TICKS = 21;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -544,8 +590,8 @@
   var isDmxPanelOpen = false;
 
   var chValues = [0, 0, 0, 0, 0, 0, 0, 0];
-  var linkValues = [0, 0];
-  var linkMasks = [0, 0];
+  var linkValues = [0, 0, 0, 0];
+  var linkMasks = [0, 0, 0, 0];
 
   var pendingQueue = [];
   var isWriting = false;
@@ -557,7 +603,7 @@
   }
 
   function updateDmxLabels() {
-    var endAddr = dmxBaseAddress + 9;
+    var endAddr = dmxBaseAddress + 11;
     var toggleBtn = document.getElementById('dmxToggleBtn');
     if (toggleBtn) toggleBtn.textContent = 'DMX ' + pad3(dmxBaseAddress);
 
@@ -569,7 +615,7 @@
       var subEl = document.getElementById('ch_dmx_' + ch);
       if (subEl) subEl.textContent = 'DMX ' + pad3(dmxBaseAddress + ch);
     }
-    for (var l = 0; l < 2; l++) {
+    for (var l = 0; l < 4; l++) {
       var linkSubEl = document.getElementById('link_dmx_' + l);
       if (linkSubEl) linkSubEl.textContent = 'DMX ' + pad3(dmxBaseAddress + 8 + l);
     }
@@ -642,8 +688,7 @@
   }
 
   for (var c = 0; c < 8; c++) initTicks('ch_ticks_' + c);
-  initTicks('link_ticks_0');
-  initTicks('link_ticks_1');
+  for (var l = 0; l < 4; l++) initTicks('link_ticks_' + l);
 
   function updateFaderVisual(prefix, idx, val) {
     var glow = document.getElementById(prefix + '_glow_' + idx);
@@ -721,16 +766,17 @@
   }
 
   function onLinkCheck(idx, bit, isChecked) {
-    var otherIdx = idx === 0 ? 1 : 0;
-
     if (isChecked) {
-      if ((linkMasks[otherIdx] & (1 << bit)) !== 0) {
-        linkMasks[otherIdx] &= ~(1 << bit);
-        var otherCb = document.getElementById('cb_l' + otherIdx + '_b' + bit);
-        var otherLbl = document.getElementById('lbl_l' + otherIdx + '_b' + bit);
-        if (otherCb) otherCb.checked = false;
-        if (otherLbl) otherLbl.classList.remove('checked');
-        if (activeMode === 2) enqueuePacket(8 + otherIdx, linkValues[otherIdx], linkMasks[otherIdx]);
+      for (var otherIdx = 0; otherIdx < 4; otherIdx++) {
+        if (otherIdx === idx) continue;
+        if ((linkMasks[otherIdx] & (1 << bit)) !== 0) {
+          linkMasks[otherIdx] &= ~(1 << bit);
+          var otherCb = document.getElementById('cb_l' + otherIdx + '_b' + bit);
+          var otherLbl = document.getElementById('lbl_l' + otherIdx + '_b' + bit);
+          if (otherCb) otherCb.checked = false;
+          if (otherLbl) otherLbl.classList.remove('checked');
+          if (activeMode === 2) enqueuePacket(8 + otherIdx, linkValues[otherIdx], linkMasks[otherIdx]);
+        }
       }
       linkMasks[idx] |= (1 << bit);
     } else {
@@ -756,7 +802,7 @@
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
-      for (var idx = 0; idx < 2; idx++) {
+      for (var idx = 0; idx < 4; idx++) {
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
@@ -781,7 +827,7 @@
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
-      for (var idx = 0; idx < 2; idx++) {
+      for (var idx = 0; idx < 4; idx++) {
         linkValues[idx] = 0;
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
