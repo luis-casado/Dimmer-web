@@ -543,7 +543,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '3.0';
+  var LOCAL_VERSION = '3.1';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
   var DMX_MAX_BASE = 501;      // 12 canales: CH0..CH7 (8) + LINK0..LINK3 (4) -> 501..512
@@ -807,7 +807,7 @@
         document.getElementById('link_slider_' + idx).value = 0;
         document.getElementById('link_val_' + idx).textContent = '0';
         updateFaderVisual('link', idx, 0);
-        enqueuePacket(8 + idx, 0, linkMasks[idx]);
+        enqueuePacket(8 + idx, 0, 0x00);
       }
     }
     activeMode = newMode;
