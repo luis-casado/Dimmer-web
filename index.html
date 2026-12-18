@@ -60,7 +60,19 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   }
   .title-wrap { display: flex; flex-direction: column; }
+  .title-row { display: flex; align-items: baseline; gap: 6px; }
   .title-wrap strong { font-size: 17px; letter-spacing: 0.6px; }
+  .ver-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #0e0f12;
+    border: 1px solid #2b2d36;
+    padding: 1px 5px;
+    border-radius: 5px;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+  }
   .dev-tag { font-size: 11px; color: var(--muted); }
   .actions { display: flex; gap: 8px; align-items: center; }
   .btn {
@@ -404,7 +416,10 @@
 
 <div class="top-bar">
   <div class="title-wrap">
-    <strong>DIMMER</strong>
+    <div class="title-row">
+      <strong>DIMMER</strong>
+      <span id="verTag" class="ver-badge">v3.2</span>
+    </div>
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
   <div class="actions">
@@ -543,7 +558,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '3.1';
+  var LOCAL_VERSION = '3.2';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
   var DMX_MAX_BASE = 501;      // 12 canales: CH0..CH7 (8) + LINK0..LINK3 (4) -> 501..512
@@ -551,6 +566,9 @@
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.body.classList.add('is-ios');
+
+  var verEl = document.getElementById('verTag');
+  if (verEl) verEl.textContent = 'v' + LOCAL_VERSION;
 
   (function buildAppIcons() {
     try {
