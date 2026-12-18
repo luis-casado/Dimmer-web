@@ -10,6 +10,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232e313b' stroke-width='2'/%3E%3Crect x='15' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='15' y='34' width='4' height='20' rx='2' fill='%23ff9100'/%3E%3Crect x='11' y='28' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='12' y='32' width='10' height='2' fill='%23ffb74d'/%3E%3Crect x='30' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='30' y='20' width='4' height='34' rx='2' fill='%23ff9100'/%3E%3Crect x='26' y='15' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='27' y='19' width='10' height='2' fill='%23ffb74d'/%3E%3Crect x='45' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='45' y='27' width='4' height='27' rx='2' fill='%23ff9100'/%3E%3Crect x='41' y='22' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='42' y='26' width='10' height='2' fill='%23ffb74d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleIcon" href="">
 <title>DIMMER</title>
 <style>
   :root {
@@ -72,9 +74,110 @@
   .btn-scan { background: #26272e; border: 1px solid #383b47; padding: 10px 11px; font-size: 14px; display: none; }
   .btn-scan.show { display: inline-flex; }
   .btn-blackout { background: #26272e; color: #ff5252; border: 1px solid #3d2424; }
+  .btn-dmx-cfg {
+    background: #26272e;
+    color: #ffb74d;
+    border: 1px solid #4a3518;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-dmx-cfg.active {
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
+    color: #000;
+    border-color: #ffb74d;
+  }
   .btn-icon { background: #26272e; padding: 10px 11px; font-size: 15px; }
   .ios-hide { display: inline-flex; }
   body.is-ios .ios-hide { display: none !important; }
+
+  /* Panel DMX Base Address */
+  .dmx-bar {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+  }
+  .dmx-bar.open {
+    display: flex;
+  }
+  .dmx-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dmx-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #d1d1d6;
+  }
+  .dmx-range {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .dmx-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dmx-step {
+    background: linear-gradient(180deg, #323540 0%, #202229 55%, #17191f 100%);
+    border: 1px solid #111216;
+    border-top-color: #454957;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.12);
+    color: #d1d1d6;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 34px;
+    text-align: center;
+  }
+  .dmx-step:active {
+    transform: translateY(1px);
+  }
+  .dmx-display {
+    background: #08090b;
+    border: 1px solid #2b2d36;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.95);
+    color: #ffb74d;
+    text-shadow: 0 0 8px rgba(255, 145, 0, 0.45);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 800;
+    width: 62px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    text-align: center;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .dmx-display:focus {
+    outline: none;
+    border-color: #ff9100;
+  }
+  .dmx-send {
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
+    border: 1px solid #ffb74d;
+    color: #000;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(255, 145, 0, 0.25);
+  }
+  .dmx-send:active {
+    transform: scale(0.97);
+  }
 
   .tabs { display: flex; gap: 8px; }
   .tab {
@@ -105,9 +208,21 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.45);
   }
   .fader-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .ch-label-wrap {
+    width: 58px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
   .ch-label {
-    width: 52px; font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
-    color: #d1d1d6; flex-shrink: 0;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+    color: #d1d1d6;
+  }
+  .ch-dmx-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .fader-unit {
@@ -293,10 +408,26 @@
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
   <div class="actions">
+    <button id="dmxToggleBtn" class="btn btn-dmx-cfg" onclick="toggleDmxPanel()" title="Configurar dirección base DMX512">DMX 001</button>
     <button class="btn btn-blackout" onclick="blackout()">Blackout</button>
     <button id="connectBtn" class="btn btn-connect" onclick="handleConnectBtn()">Conectar</button>
     <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo BLE">&#x1F50D;</button>
     <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
+  </div>
+</div>
+
+<div id="dmxPanel" class="dmx-bar">
+  <div class="dmx-info">
+    <span class="dmx-title">DIRECCIÓN BASE DMX512 (10 CH)</span>
+    <span class="dmx-range" id="dmxRangeText">Canales activos: 001 – 010</span>
+  </div>
+  <div class="dmx-controls">
+    <button class="dmx-step" onclick="stepDmx(-10)" title="-10">-10</button>
+    <button class="dmx-step" onclick="stepDmx(-1)" title="-1">-1</button>
+    <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="503" value="1" onchange="onDmxInputChange(this.value)">
+    <button class="dmx-step" onclick="stepDmx(1)" title="+1">+1</button>
+    <button class="dmx-step" onclick="stepDmx(10)" title="+10">+10</button>
+    <button class="dmx-send" onclick="confirmDmxAddress()">SET</button>
   </div>
 </div>
 
@@ -306,20 +437,20 @@
 </div>
 
 <div id="screen1" class="screen active">
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH0</div><div class="fader-unit"><div class="ticks" id="ch_ticks_0"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_0"></div></div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"></div></div><div class="ch-val" id="ch_val_0">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH1</div><div class="fader-unit"><div class="ticks" id="ch_ticks_1"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_1"></div></div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"></div></div><div class="ch-val" id="ch_val_1">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH2</div><div class="fader-unit"><div class="ticks" id="ch_ticks_2"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_2"></div></div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"></div></div><div class="ch-val" id="ch_val_2">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH3</div><div class="fader-unit"><div class="ticks" id="ch_ticks_3"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_3"></div></div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"></div></div><div class="ch-val" id="ch_val_3">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH4</div><div class="fader-unit"><div class="ticks" id="ch_ticks_4"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_4"></div></div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"></div></div><div class="ch-val" id="ch_val_4">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH5</div><div class="fader-unit"><div class="ticks" id="ch_ticks_5"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_5"></div></div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"></div></div><div class="ch-val" id="ch_val_5">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH6</div><div class="fader-unit"><div class="ticks" id="ch_ticks_6"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_6"></div></div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"></div></div><div class="ch-val" id="ch_val_6">0</div></div></div>
-  <div class="fader-card"><div class="fader-top"><div class="ch-label">CH7</div><div class="fader-unit"><div class="ticks" id="ch_ticks_7"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_7"></div></div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"></div></div><div class="ch-val" id="ch_val_7">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH0</div><div class="ch-dmx-sub" id="ch_dmx_0">DMX 001</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_0"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_0"></div></div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"></div></div><div class="ch-val" id="ch_val_0">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH1</div><div class="ch-dmx-sub" id="ch_dmx_1">DMX 002</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_1"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_1"></div></div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"></div></div><div class="ch-val" id="ch_val_1">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH2</div><div class="ch-dmx-sub" id="ch_dmx_2">DMX 003</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_2"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_2"></div></div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"></div></div><div class="ch-val" id="ch_val_2">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH3</div><div class="ch-dmx-sub" id="ch_dmx_3">DMX 004</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_3"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_3"></div></div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"></div></div><div class="ch-val" id="ch_val_3">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH4</div><div class="ch-dmx-sub" id="ch_dmx_4">DMX 005</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_4"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_4"></div></div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"></div></div><div class="ch-val" id="ch_val_4">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH5</div><div class="ch-dmx-sub" id="ch_dmx_5">DMX 006</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_5"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_5"></div></div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"></div></div><div class="ch-val" id="ch_val_5">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH6</div><div class="ch-dmx-sub" id="ch_dmx_6">DMX 007</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_6"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_6"></div></div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"></div></div><div class="ch-val" id="ch_val_6">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH7</div><div class="ch-dmx-sub" id="ch_dmx_7">DMX 008</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_7"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_7"></div></div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"></div></div><div class="ch-val" id="ch_val_7">0</div></div></div>
 </div>
 
 <div id="screen2" class="screen">
   <div class="fader-card">
     <div class="fader-top">
-      <div class="ch-label">LINK0</div>
+      <div class="ch-label-wrap"><div class="ch-label">LINK0</div><div class="ch-dmx-sub" id="link_dmx_0">DMX 009</div></div>
       <div class="fader-unit">
         <div class="ticks" id="link_ticks_0"></div>
         <div class="track-wrap">
@@ -342,7 +473,7 @@
   </div>
   <div class="fader-card">
     <div class="fader-top">
-      <div class="ch-label">LINK1</div>
+      <div class="ch-label-wrap"><div class="ch-label">LINK1</div><div class="ch-dmx-sub" id="link_dmx_1">DMX 010</div></div>
       <div class="fader-unit">
         <div class="ticks" id="link_ticks_1"></div>
         <div class="track-wrap">
@@ -366,17 +497,51 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '2.3';
+  var LOCAL_VERSION = '2.9';
   var HEADER_BYTE = 0x55;
+  var CMD_SET_DMX_BASE = 0x0A;
+  var DMX_MAX_BASE = 503; // 10 canales: CH0..CH7 (8) + LINK0..LINK1 (2) -> 503..512
   var TOTAL_TICKS = 21;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.body.classList.add('is-ios');
 
+  (function buildAppIcons() {
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 180;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#17181d';
+      ctx.fillRect(0, 0, 180, 180);
+
+      var xs = [44, 90, 136];
+      var ys = [110, 62, 86];
+      for (var i = 0; i < 3; i++) {
+        ctx.fillStyle = '#08090b';
+        ctx.fillRect(xs[i] - 5, 24, 10, 132);
+        ctx.fillStyle = '#ff9100';
+        ctx.fillRect(xs[i] - 5, ys[i], 10, 156 - ys[i]);
+        ctx.fillStyle = '#363945';
+        ctx.fillRect(xs[i] - 16, ys[i] - 13, 32, 26);
+        ctx.strokeStyle = '#111114';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(xs[i] - 16, ys[i] - 13, 32, 26);
+        ctx.fillStyle = '#ffb74d';
+        ctx.fillRect(xs[i] - 13, ys[i] - 2, 26, 4);
+      }
+      var pngUrl = canvas.toDataURL('image/png');
+      var appleLink = document.getElementById('appleIcon');
+      if (appleLink) appleLink.href = pngUrl;
+    } catch (e) {}
+  })();
+
   var pairedDevice = null;
   var bleChar = null;
   var isConnecting = false;
   var activeMode = 1;
+  var dmxBaseAddress = 1;
+  var isDmxPanelOpen = false;
 
   var chValues = [0, 0, 0, 0, 0, 0, 0, 0];
   var linkValues = [0, 0];
@@ -384,6 +549,86 @@
 
   var pendingQueue = [];
   var isWriting = false;
+
+  function pad3(num) {
+    var s = String(num);
+    while (s.length < 3) s = '0' + s;
+    return s;
+  }
+
+  function updateDmxLabels() {
+    var endAddr = dmxBaseAddress + 9;
+    var toggleBtn = document.getElementById('dmxToggleBtn');
+    if (toggleBtn) toggleBtn.textContent = 'DMX ' + pad3(dmxBaseAddress);
+
+    var rangeEl = document.getElementById('dmxRangeText');
+    if (rangeEl) {
+      rangeEl.textContent = 'Canales activos: ' + pad3(dmxBaseAddress) + ' – ' + pad3(endAddr);
+    }
+    for (var ch = 0; ch < 8; ch++) {
+      var subEl = document.getElementById('ch_dmx_' + ch);
+      if (subEl) subEl.textContent = 'DMX ' + pad3(dmxBaseAddress + ch);
+    }
+    for (var l = 0; l < 2; l++) {
+      var linkSubEl = document.getElementById('link_dmx_' + l);
+      if (linkSubEl) linkSubEl.textContent = 'DMX ' + pad3(dmxBaseAddress + 8 + l);
+    }
+  }
+
+  function setDmxAddressValue(newAddr, shouldSend) {
+    var parsed = parseInt(newAddr, 10);
+    if (isNaN(parsed)) parsed = 1;
+    if (parsed < 1) parsed = 1;
+    if (parsed > DMX_MAX_BASE) parsed = DMX_MAX_BASE;
+    dmxBaseAddress = parsed;
+    var inp = document.getElementById('dmxInput');
+    if (inp) inp.value = dmxBaseAddress;
+    try { localStorage.setItem('dimmer_dmx_base', String(dmxBaseAddress)); } catch (e) {}
+    updateDmxLabels();
+    if (shouldSend) sendDmxAddress();
+  }
+
+  function stepDmx(delta) {
+    setDmxAddressValue(dmxBaseAddress + delta, true);
+  }
+
+  function onDmxInputChange(rawVal) {
+    setDmxAddressValue(rawVal, true);
+  }
+
+  function sendDmxAddress() {
+    var highByte = (dmxBaseAddress >> 8) & 0xFF;
+    var lowByte = dmxBaseAddress & 0xFF;
+    enqueuePacket(CMD_SET_DMX_BASE, highByte, lowByte);
+  }
+
+  function setDmxPanelOpen(openState) {
+    isDmxPanelOpen = openState;
+    var panel = document.getElementById('dmxPanel');
+    var btn = document.getElementById('dmxToggleBtn');
+    if (panel) panel.classList.toggle('open', isDmxPanelOpen);
+    if (btn) btn.classList.toggle('active', isDmxPanelOpen);
+  }
+
+  function toggleDmxPanel() {
+    setDmxPanelOpen(!isDmxPanelOpen);
+  }
+
+  function confirmDmxAddress() {
+    var inp = document.getElementById('dmxInput');
+    setDmxAddressValue(inp ? inp.value : dmxBaseAddress, true);
+    setDmxPanelOpen(false);
+  }
+
+  (function restoreSavedDmx() {
+    try {
+      var saved = localStorage.getItem('dimmer_dmx_base');
+      if (saved) setDmxAddressValue(saved, false);
+      else updateDmxLabels();
+    } catch (e) {
+      updateDmxLabels();
+    }
+  })();
 
   function initTicks(containerId) {
     var el = document.getElementById(containerId);
@@ -424,13 +669,13 @@
     }
   }
 
-  function buildPacket(cmd, val, extra) {
-    var crc = (HEADER_BYTE + cmd + val + extra) & 0xFF;
-    return new Uint8Array([HEADER_BYTE, cmd, val, extra, crc]);
+  function buildPacket(cmd, b2, b3) {
+    var crc = (HEADER_BYTE + cmd + b2 + b3) & 0xFF;
+    return new Uint8Array([HEADER_BYTE, cmd, b2, b3, crc]);
   }
 
-  function enqueuePacket(cmd, val, extra) {
-    var pkt = buildPacket(cmd, val, extra);
+  function enqueuePacket(cmd, b2, b3) {
+    var pkt = buildPacket(cmd, b2, b3);
     var found = false;
     for (var i = 0; i < pendingQueue.length; i++) {
       if (pendingQueue[i].cmd === cmd) {
@@ -606,9 +851,6 @@
     });
   }
 
-  // IMPORTANTE PARA CHROME PC:
-  // Llamar a requestDevice() de forma directa y síncrona en el clic,
-  // antes de consumir el "user gesture" con requestFullscreen() o promesas previas.
   function handleConnectBtn() {
     if (pairedDevice) {
       requestWakeLock();
