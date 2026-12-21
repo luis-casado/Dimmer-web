@@ -285,8 +285,8 @@
     background: linear-gradient(180deg, #21232a 0%, #17181d 100%);
     border: 1px solid #2c2f39;
     border-radius: 12px;
-    padding: 9px 14px;
-    margin-bottom: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 10px rgba(0, 0, 0, 0.45);
   }
   .fader-row {
@@ -329,18 +329,18 @@
     justify-content: space-between;
     align-items: center;
     padding: 0 14px;
-    margin-bottom: 4px;
-    height: 4px;
+    margin-bottom: 6px;
+    height: 5px;
   }
   .led-tick {
     width: 3px;
-    height: 3px;
+    height: 4px;
     border-radius: 1px;
     background: #2c2f38;
     transition: background-color 0.06s, box-shadow 0.06s;
   }
   .led-tick.major {
-    height: 5px;
+    height: 6px;
     width: 3.5px;
   }
   .led-tick.lit {
@@ -358,12 +358,12 @@
     flex-shrink: 0;
   }
 
-  /* Compact Hardware Fader Styling */
+  /* Hardware Fader Styling (v3.2 exact) */
   input[type=range].hw-fader {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 28px;
+    height: 34px;
     background: transparent;
     margin: 0;
     padding: 0;
@@ -375,8 +375,8 @@
   }
   input[type=range].hw-fader::-webkit-slider-runnable-track {
     width: 100%;
-    height: 8px;
-    border-radius: 4px;
+    height: 10px;
+    border-radius: 5px;
     background:
       linear-gradient(90deg, #ff6d00 0%, #ffab00 var(--fill), #08090b var(--fill), #08090b 100%);
     box-shadow:
@@ -387,10 +387,10 @@
   input[type=range].hw-fader::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 24px;
-    height: 28px;
-    margin-top: -11px;
-    border-radius: 4px;
+    width: 30px;
+    height: 36px;
+    margin-top: -14px;
+    border-radius: 5px;
     border: 1px solid #111216;
     background:
       linear-gradient(90deg,
@@ -408,23 +408,23 @@
         rgba(255, 255, 255, 0.07) 4px),
       linear-gradient(180deg, #4b505e 0%, #2a2d36 50%, #1d1f26 100%);
     box-shadow:
-      0 3px 6px rgba(0, 0, 0, 0.8),
-      0 0 8px rgba(255, 145, 0, 0.35),
+      0 4px 8px rgba(0, 0, 0, 0.8),
+      0 0 10px rgba(255, 145, 0, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.35),
       inset 0 -1px 0 rgba(0, 0, 0, 0.7);
   }
   input[type=range].hw-fader::-moz-range-track {
     width: 100%;
-    height: 8px;
-    border-radius: 4px;
+    height: 10px;
+    border-radius: 5px;
     background: linear-gradient(90deg, #ff6d00 0%, #ffab00 var(--fill), #08090b var(--fill), #08090b 100%);
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.09);
     border: 1px solid #050507;
   }
   input[type=range].hw-fader::-moz-range-thumb {
-    width: 24px;
-    height: 28px;
-    border-radius: 4px;
+    width: 30px;
+    height: 36px;
+    border-radius: 5px;
     border: 1px solid #111216;
     background:
       linear-gradient(90deg,
@@ -437,20 +437,21 @@
         transparent 100%),
       linear-gradient(180deg, #4b505e 0%, #2a2d36 50%, #1d1f26 100%);
     box-shadow:
-      0 3px 6px rgba(0, 0, 0, 0.8),
-      0 0 8px rgba(255, 145, 0, 0.35),
+      0 4px 8px rgba(0, 0, 0, 0.8),
+      0 0 10px rgba(255, 145, 0, 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
-  /* Hardware Console Push-Buttons for LINK Assignments */
+  /* Hardware Console Push-Buttons for LINK Assignments (v3.2 exact) */
   .link-checks {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
+    padding-top: 12px;
     border-top: 1px solid #262932;
     background: #111216;
-    padding: 8px;
+    padding: 10px;
     border-radius: 9px;
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
   }
@@ -460,11 +461,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
     background: linear-gradient(180deg, #32353f 0%, #22242b 60%, #1a1c22 100%);
     border: 1px solid #101115;
     border-radius: 7px;
-    padding: 8px 4px 7px 4px;
+    padding: 9px 4px 8px 4px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.4px;
@@ -521,7 +522,7 @@
   <div class="title-wrap">
     <div class="title-row">
       <div class="title">DIMMER</div>
-      <span id="verBadge" class="ver-badge">v3.4</span>
+      <span id="verBadge" class="ver-badge">v3.6</span>
     </div>
     <div id="deviceLabel" class="device-sub">Sin conexi&oacute;n BLE</div>
   </div>
@@ -557,11 +558,11 @@
 <div id="screen2" class="screen"></div>
 
 <script>
-  var LOCAL_VERSION = '3.4';
+  var LOCAL_VERSION = '3.6';
   var BLE_HEADER = 0x55;
   var CMD_DMX_BASE = 0x0C;
   var MAX_DMX_BASE = 501;
-  var PACING_DELAY_MS = 35;
+  var PACING_DELAY_MS = 120;
 
   var bleChar = null;
   var pairedDevice = null;
