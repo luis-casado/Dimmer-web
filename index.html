@@ -420,7 +420,7 @@
   <div class="title-wrap">
     <div class="title-row">
       <strong>DIMMER</strong>
-      <span id="verTag" class="ver-badge">v3.3</span>
+      <span id="verTag" class="ver-badge">v3.4</span>
     </div>
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
@@ -442,7 +442,7 @@
   <div class="dmx-controls">
     <button class="dmx-step" onclick="stepDmx(-10)" title="-10">-10</button>
     <button class="dmx-step" onclick="stepDmx(-1)" title="-1">-1</button>
-    <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="501" value="1" onchange="onDmxInputChange(this.value)">
+    <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="503" value="1" onchange="onDmxInputChange(this.value)">
     <button class="dmx-step" onclick="stepDmx(1)" title="+1">+1</button>
     <button class="dmx-step" onclick="stepDmx(10)" title="+10">+10</button>
     <button class="dmx-send" onclick="confirmDmxAddress()">SET</button>
@@ -561,14 +561,14 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '3.3';
+  var LOCAL_VERSION = '3.4';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
   var CMD_GET_CONFIG = 0x0D;   // pide la configuracion al dimmer (respuesta: trama de 20 bytes por notificacion FFE1)
   var CFG_HEADER = 0xAB;
   var CFG_LEN = 20;
   var SYNC_TIMEOUT_MS = 1500;
-  var DMX_MAX_BASE = 501;      // 12 canales: CH0..CH7 (8) + LINK0..LINK3 (4) -> 501..512
+  var DMX_MAX_BASE = 503;      // rango del dimmer: 1..503
   var TOTAL_TICKS = 21;
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -693,9 +693,7 @@
 
   (function restoreSavedDmx() {
     try {
-      var saved = localStorage.getItem('dimmer_dmx_base');
-      if (saved) setDmxAddressValue(saved, false);
-      else updateDmxLabels();
+      updateDmxLabels(); // el valor real se lee del dimmer (flash) con Sync
     } catch (e) {
       updateDmxLabels();
     }
@@ -895,13 +893,50 @@
       console.warn('CONFIG con CRC erroneo', f);
       return;
     }
+    var wasSync = (syncTimer !== null);
     if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
     setSyncBusy(false);
+    // Push del dimmer (cambio local): no pisar lo que el usuario esta moviendo ahora
+    if (!wasSync && (Date.now() - lastUserTick) < USER_QUIET_MS) return;
     applyDimmerConfig(f);
+    showSyncStatus(f, wasSync ? 'sync' : 'push');
+  }
+
+  var lastUserTick = 0;
+  var USER_QUIET_MS = 700;
+  ['pointerdown', 'input', 'change'].forEach(function(evName) {
+    document.addEventListener(evName, function() { lastUserTick = Date.now(); }, true);
+  });
+
+  function showSyncStatus(f, kind) {
+    var el = document.getElementById('syncStatus');
+    var tag = document.getElementById('devTag');
+    if (!tag) return;
+    if (!el) {
+      el = document.createElement('span');
+      el.id = 'syncStatus';
+      el.style.cssText = 'font-size:11px;color:#8e8e93;';
+      tag.parentNode.appendChild(el);
+    }
+    var dmx = ((f[17] & 0x03) << 8) | f[18];
+    var d = new Date();
+    var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+    el.textContent = (kind === 'push' ? 'Dimmer: ' : 'Sync: ') + t + ' DMX=' + dmx;
+  }
+
+  // Cambia solo la pantalla visible, sin enviar nada al dimmer
+  function showModeUiOnly(newMode) {
+    activeMode = newMode;
+    document.getElementById('screen1').classList.toggle('active', newMode === 1);
+    document.getElementById('screen2').classList.toggle('active', newMode === 2);
+    document.getElementById('tab1').classList.toggle('active', newMode === 1);
+    document.getElementById('tab2').classList.toggle('active', newMode === 2);
   }
 
   function applyDimmerConfig(f) {
     var ch, idx, bit;
+    if (f[17] & 0x80) showModeUiOnly(2);
+    else if (f[17] & 0x40) showModeUiOnly(1);
     for (ch = 0; ch < 8; ch++) {
       var v = Math.min(100, f[1 + ch]);
       chValues[ch] = v;
@@ -924,13 +959,13 @@
         if (lbl) lbl.classList.toggle('checked', on);
       }
     }
-    var dmx = (f[17] << 8) | f[18];
+    var dmx = ((f[17] & 0x03) << 8) | f[18];
     if (dmx >= 1 && dmx <= DMX_MAX_BASE) setDmxAddressValue(dmx, false); // no reenviar al dimmer
   }
 
-  function syncFromDimmer() {
+  function syncFromDimmer(silent) {
     if (!bleChar) {
-      alert('Conecta primero con el dimmer.');
+      if (silent !== true) alert('Conecta primero con el dimmer.');
       return;
     }
     cfgBuf = [];
@@ -940,7 +975,7 @@
     syncTimer = setTimeout(function() {
       syncTimer = null;
       setSyncBusy(false);
-      alert('El dimmer no ha respondido a la peticion de sincronizacion.');
+      if (silent !== true) alert('El dimmer no ha respondido a la peticion de sincronizacion.');
     }, SYNC_TIMEOUT_MS);
   }
 
@@ -948,7 +983,10 @@
   function enableNotifications(ch) {
     ch.removeEventListener('characteristicvaluechanged', onBleNotification);
     ch.addEventListener('characteristicvaluechanged', onBleNotification);
-    return ch.startNotifications().then(function() { return ch; }).catch(function(e) {
+    return ch.startNotifications().then(function() {
+      setTimeout(function() { syncFromDimmer(true); }, 800); // auto-sync al conectar
+      return ch;
+    }).catch(function(e) {
       console.warn('No se pudo activar notify en FFE1:', e);
       return ch;
     });
