@@ -427,7 +427,7 @@
   <div class="title-wrap">
     <div class="title-row">
       <strong>DIMMER</strong>
-      <span id="verTag" class="ver-badge">v3.9</span>
+      <span id="verTag" class="ver-badge">v3.10</span>
     </div>
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
@@ -439,7 +439,7 @@
     <button id="connectBtn" class="btn btn-connect" onclick="handleConnectBtn()">Conectar</button>
     <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo BLE">&#x1F50D;</button>
     <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
-    <button id="disconnectBtn" class="btn" onclick="disconnectBle()" title="Desconectar BLE">&#x274C; Desconectar</button>
+    <button id="disconnectBtn" class="btn" style="background:#ffd6d6;color:#8b0000;font-weight:bold;border:1px solid #c00;" onclick="disconnectBle()" title="Desconectar BLE">&#x274C; Desconectar</button>
   </div>
 </div>
 
@@ -592,7 +592,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '3.9';
+  var LOCAL_VERSION = '3.10';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
   var CMD_GET_CONFIG = 0x0D;   // pide la configuracion al dimmer (respuesta: trama de 20 bytes por notificacion FFE1)
