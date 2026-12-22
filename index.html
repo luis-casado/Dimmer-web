@@ -427,7 +427,7 @@
   <div class="title-wrap">
     <div class="title-row">
       <strong>DIMMER</strong>
-      <span id="verTag" class="ver-badge">v3.7</span>
+      <span id="verTag" class="ver-badge">v3.8</span>
     </div>
     <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
@@ -439,6 +439,7 @@
     <button id="connectBtn" class="btn btn-connect" onclick="handleConnectBtn()">Conectar</button>
     <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo BLE">&#x1F50D;</button>
     <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
+    <button id="disconnectBtn" class="btn btn-icon" onclick="disconnectBle()" title="Desconectar BLE">&#x1F50C;</button>
   </div>
 </div>
 
@@ -591,7 +592,7 @@
 </div>
 
 <script>
-  var LOCAL_VERSION = '3.7';
+  var LOCAL_VERSION = '3.8';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
   var CMD_GET_CONFIG = 0x0D;   // pide la configuracion al dimmer (respuesta: trama de 20 bytes por notificacion FFE1)
@@ -1163,7 +1164,25 @@
     });
   }
 
+  var userDisconnected = false; // desconexion pedida por el usuario: no reconectar solo
+
+  function disconnectBle() {
+    userDisconnected = true;
+    pendingQueue = [];
+    isWriting = false;
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+    setSyncBusy(false);
+    if (bleChar) {
+      try { bleChar.removeEventListener('characteristicvaluechanged', onBleNotification); } catch (e) {}
+    }
+    if (pairedDevice && pairedDevice.gatt && pairedDevice.gatt.connected) {
+      pairedDevice.gatt.disconnect();
+    }
+    setUiDisconnected(Boolean(pairedDevice));
+  }
+
   function handleConnectBtn() {
+    userDisconnected = false;
     if (pairedDevice) {
       requestWakeLock();
       connectToSavedDevice();
@@ -1177,6 +1196,7 @@
       alert('Usa Bluefy en iOS/iPadOS o Chrome en Android/PC para conectar por Bluetooth.');
       return;
     }
+    userDisconnected = false;
     isConnecting = true;
     navigator.bluetooth.requestDevice({
       filters: [{ services: [0xFFE0] }]
@@ -1210,7 +1230,7 @@
   document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') {
       requestWakeLock();
-      if (pairedDevice && (!pairedDevice.gatt || !pairedDevice.gatt.connected || !bleChar)) {
+      if (!userDisconnected && pairedDevice && (!pairedDevice.gatt || !pairedDevice.gatt.connected || !bleChar)) {
         connectToSavedDevice();
       }
     }
