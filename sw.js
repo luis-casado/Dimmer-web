@@ -4,12 +4,8 @@ self.addEventListener('install', function(event) {
 
 self.addEventListener('activate', function(event) {
   event.waitUntil(
-    caches.keys().then(function(names) {
-      return Promise.all(
-        names.map(function(name) {
-          return caches.delete(name);
-        })
-      );
+    caches.keys().then(function(keys) {
+      return Promise.all(keys.map(function(k) { return caches.delete(k); }));
     }).then(function() {
       return self.clients.claim();
     })
@@ -17,9 +13,5 @@ self.addEventListener('activate', function(event) {
 });
 
 self.addEventListener('fetch', function(event) {
-  event.respondWith(
-    fetch(event.request, { cache: 'no-store' }).catch(function() {
-      return caches.match(event.request);
-    })
-  );
+  event.respondWith(fetch(event.request));
 });

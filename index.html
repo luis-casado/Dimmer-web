@@ -6,132 +6,79 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DIMMER">
-<meta name="theme-color" content="#121316">
+<meta name="theme-color" content="#0d0d0f">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232e313b' stroke-width='2'/%3E%3Crect x='15' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='15' y='34' width='4' height='20' rx='2' fill='%23ff9100'/%3E%3Crect x='11' y='28' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='12' y='32' width='10' height='2' fill='%23ffb74d'/%3E%3Crect x='30' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='30' y='20' width='4' height='34' rx='2' fill='%23ff9100'/%3E%3Crect x='26' y='15' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='27' y='19' width='10' height='2' fill='%23ffb74d'/%3E%3Crect x='45' y='10' width='4' height='44' rx='2' fill='%2308090b'/%3E%3Crect x='45' y='27' width='4' height='27' rx='2' fill='%23ff9100'/%3E%3Crect x='41' y='22' width='12' height='10' rx='2' fill='%233d414d' stroke='%23111' stroke-width='1.5'/%3E%3Crect x='42' y='26' width='10' height='2' fill='%23ffb74d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleIcon" href="">
 <title>DIMMER</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%232e313b' stroke-width='2'/%3E%3Crect x='14' y='10' width='6' height='44' rx='3' fill='%2308090b'/%3E%3Crect x='14' y='34' width='6' height='20' rx='3' fill='%23ff9100'/%3E%3Crect x='10' y='29' width='14' height='9' rx='2' fill='%233d414d'/%3E%3Crect x='12' y='33' width='10' height='2' rx='1' fill='%23ffb74d'/%3E%3Crect x='29' y='10' width='6' height='44' rx='3' fill='%2308090b'/%3E%3Crect x='29' y='20' width='6' height='34' rx='3' fill='%23ff9100'/%3E%3Crect x='25' y='15' width='14' height='9' rx='2' fill='%233d414d'/%3E%3Crect x='27' y='19' width='10' height='2' rx='1' fill='%23ffb74d'/%3E%3Crect x='44' y='10' width='6' height='44' rx='3' fill='%2308090b'/%3E%3Crect x='44' y='28' width='6' height='26' rx='3' fill='%23ff9100'/%3E%3Crect x='40' y='23' width='14' height='9' rx='2' fill='%233d414d'/%3E%3Crect x='42' y='27' width='10' height='2' rx='1' fill='%23ffb74d'/%3E%3C/svg%3E">
-<link id="appleTouchIcon" rel="apple-touch-icon" href="">
 <style>
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  :root {
+    --bg: #0f1013;
+    --card: #17181d;
+    --card-border: #262830;
+    --accent: #ff9100;
+    --accent-glow: rgba(255, 145, 0, 0.55);
+    --blue: #2979ff;
+    --green: #00c853;
+    --red: #ff3d00;
+    --text: #f5f5f7;
+    --muted: #8e8e93;
   }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100%;
-    background: #121316;
-    color: #f0f0f0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    user-select: none;
-    -webkit-user-select: none;
+    margin: 0; padding: 0; width: 100%; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, sans-serif;
+    overscroll-behavior: none;
   }
   body {
-    padding-top: max(12px, env(safe-area-inset-top));
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
-    padding-left: max(14px, env(safe-area-inset-left));
-    padding-right: max(14px, env(safe-area-inset-right));
+    padding: calc(10px + env(safe-area-inset-top))
+             calc(14px + env(safe-area-inset-right))
+             calc(18px + env(safe-area-inset-bottom))
+             calc(14px + env(safe-area-inset-left));
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 900px; margin: 0 auto;
   }
-  .update-bar {
-    display: none;
-    background: linear-gradient(180deg, #1b5e20, #144618);
-    border: 1px solid #2e7d32;
-    color: #fff;
-    padding: 10px 12px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  #updateBanner {
+    display: none; background: #004d25; border: 1px solid #00c853;
+    color: #fff; padding: 10px 14px; border-radius: 12px;
+    font-size: 14px; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .update-bar button {
-    background: #fff;
-    color: #144618;
-    border: none;
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
+  #updateBanner.show { display: flex; }
+  #updateBanner button {
+    background: #00c853; color: #000; border: none; padding: 8px 14px;
+    border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
   }
   .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    background: linear-gradient(180deg, #23252c 0%, #191a20 100%);
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid #2e313b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.45);
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
+    padding: 10px 14px; border-radius: 14px; gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45);
   }
-  .title-wrap {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .title-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .title {
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #f5f5f7;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-  }
+  .title-wrap { display: flex; flex-direction: column; }
+  .title-row { display: flex; align-items: baseline; gap: 6px; }
+  .title-wrap strong { font-size: 17px; letter-spacing: 0.6px; }
   .ver-badge {
     font-size: 10px;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: #ffb74d;
-    background: #141519;
-    border: 1px solid #2f333e;
-    padding: 2px 6px;
+    color: var(--muted);
+    background: #0e0f12;
+    border: 1px solid #2b2d36;
+    padding: 1px 5px;
     border-radius: 5px;
     letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
   }
-  .device-sub {
-    font-size: 11px;
-    color: #8c909c;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .actions {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-shrink: 0;
-  }
+  .dev-tag { font-size: 11px; color: var(--muted); }
+  .actions { display: flex; gap: 8px; align-items: center; }
   .btn {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 9px 11px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #fff;
-    background: linear-gradient(180deg, #32353f 0%, #23252d 100%);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    border: none; border-radius: 10px; padding: 10px 14px;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer;
   }
-<<<<<<< HEAD
-  .btn:active {
-    transform: translateY(1px);
-  }
-  .btn-dmx {
-    background: linear-gradient(180deg, #2b2e38 0%, #1d1f26 100%);
-    border-color: #3f4452;
-=======
   .btn:active { transform: scale(0.97); }
   .btn-connect { background: var(--blue); }
   .btn-connect.connected { background: var(--green); color: #000; }
@@ -143,68 +90,50 @@
   .btn-sync:disabled { opacity: .45; }
   .btn-dmx-cfg {
     background: #26272e;
->>>>>>> VeroCoderControl
     color: #ffb74d;
+    border: 1px solid #4a3518;
     font-variant-numeric: tabular-nums;
   }
-  .btn-dmx.active {
-    background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+  .btn-dmx-cfg.active {
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
+    color: #000;
     border-color: #ffb74d;
-    color: #111;
   }
-  .btn-blackout {
-    background: linear-gradient(180deg, #d32f2f 0%, #9a1c1c 100%);
-    border-color: #ef5350;
-  }
-  .btn-connect {
-    background: linear-gradient(180deg, #2979ff 0%, #1558c0 100%);
-    border-color: #5393ff;
-  }
-  .btn-connect.connected {
-    background: linear-gradient(180deg, #00c853 0%, #008c3a 100%);
-    border-color: #33d977;
-  }
-  .btn-connect.reconnect {
-    background: linear-gradient(180deg, #ff9100 0%, #c66900 100%);
-    border-color: #ffab40;
-    color: #111;
-  }
-  .btn-scan {
-    display: none;
-    padding: 9px 10px;
-    background: linear-gradient(180deg, #32353f 0%, #23252d 100%);
-    border-color: #464a58;
-  }
+  .btn-icon { background: #26272e; padding: 10px 11px; font-size: 15px; }
+  .ios-hide { display: inline-flex; }
+  body.is-ios .ios-hide { display: none !important; }
+
+  /* Panel DMX Base Address */
   .dmx-bar {
     display: none;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 12px;
-    background: linear-gradient(180deg, #21232a 0%, #17181d 100%);
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid #353844;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 10px rgba(0, 0, 0, 0.45);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
   }
   .dmx-bar.open {
     display: flex;
   }
-  .dmx-header-row {
+  .dmx-info {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    gap: 2px;
   }
-  .dmx-label {
-    font-size: 11px;
+  .dmx-title {
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.7px;
-    color: #b0b4c0;
-    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #d1d1d6;
   }
   .dmx-range {
     font-size: 11px;
-    font-weight: 700;
-    color: #ffb74d;
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
   .dmx-controls {
@@ -213,315 +142,270 @@
     gap: 6px;
   }
   .dmx-step {
-    background: linear-gradient(180deg, #2d303a 0%, #1e2027 100%);
-    border: 1px solid #3d414e;
-    color: #e4e6ec;
-    border-radius: 7px;
-    padding: 8px 10px;
+    background: linear-gradient(180deg, #323540 0%, #202229 55%, #17191f 100%);
+    border: 1px solid #111216;
+    border-top-color: #454957;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.12);
+    color: #d1d1d6;
     font-size: 12px;
     font-weight: 800;
+    padding: 8px 9px;
+    border-radius: 8px;
     cursor: pointer;
-    flex-shrink: 0;
+    min-width: 34px;
+    text-align: center;
   }
   .dmx-step:active {
     transform: translateY(1px);
   }
-  .dmx-input {
-    flex: 1;
-    min-width: 0;
-    background: #0a0b0e;
-    border: 1px solid #3b3f4c;
-    border-radius: 7px;
-    color: #ff9100;
-    font-size: 16px;
+  .dmx-display {
+    background: #08090b;
+    border: 1px solid #2b2d36;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.95);
+    color: #ffb74d;
+    text-shadow: 0 0 8px rgba(255, 145, 0, 0.45);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 18px;
     font-weight: 800;
+    width: 62px;
+    padding: 6px 4px;
+    border-radius: 8px;
     text-align: center;
-    padding: 7px 6px;
-    font-variant-numeric: tabular-nums;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
-    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
   }
-  .dmx-input:focus {
+  .dmx-display:focus {
+    outline: none;
     border-color: #ff9100;
   }
-  .dmx-set {
-    background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
+  .dmx-send {
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
     border: 1px solid #ffb74d;
-    color: #111;
-    border-radius: 7px;
-    padding: 8px 12px;
+    color: #000;
     font-size: 12px;
     font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 8px;
     cursor: pointer;
-    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(255, 145, 0, 0.25);
   }
-  .dmx-set:active {
-    transform: translateY(1px);
+  .dmx-send:active {
+    transform: scale(0.97);
   }
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-    background: #0d0e11;
-    padding: 5px;
-    border-radius: 11px;
-    border: 1px solid #24262e;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
-  }
+
+  .tabs { display: flex; gap: 8px; }
   .tab {
     flex: 1;
-    background: transparent;
-    color: #8c909c;
-    border: 1px solid transparent;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    color: var(--muted); padding: 11px; border-radius: 12px;
+    font-size: 14px; font-weight: 700; text-align: center; cursor: pointer;
   }
   .tab.active {
-    background: linear-gradient(180deg, #ff9800 0%, #e65100 100%);
-    color: #111;
-    border-color: #ffb74d;
-    box-shadow: 0 2px 8px rgba(255, 145, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #ffa726, #ff8f00);
+    color: #000; border-color: #ffb74d;
+    box-shadow: 0 2px 10px rgba(255, 145, 0, 0.3);
   }
-  .screen {
-    display: none;
-    width: 100%;
-  }
-  .screen.active {
-    display: block;
-  }
+
+  .screen { display: none; width: 100%; }
+  .screen.active { display: block; }
+
   .fader-card {
     display: block;
     width: 100%;
-    background: linear-gradient(180deg, #21232a 0%, #17181d 100%);
-    border: 1px solid #2c2f39;
-    border-radius: 12px;
-    padding: 12px 14px;
     margin-bottom: 10px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 10px rgba(0, 0, 0, 0.45);
+    background: linear-gradient(180deg, #1d1e24 0%, #141519 100%);
+    border: 1px solid #2b2d36;
+    border-top-color: #363944;
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.45);
   }
-  .fader-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-  }
-  .ch-info {
+  .fader-top { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .ch-label-wrap {
     width: 58px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
   }
   .ch-label {
-    font-size: 14px;
-    font-weight: 800;
-    color: #e4e6ec;
-    letter-spacing: 0.4px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    line-height: 1.15;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+    color: #d1d1d6;
   }
-  .ch-dmx {
+  .ch-dmx-sub {
     font-size: 10px;
     font-weight: 700;
-    color: #ff9100;
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
-    margin-top: 2px;
-    opacity: 0.9;
   }
-  .fader-track-box {
+
+  .fader-unit {
+    position: relative;
     flex: 1;
+    height: 44px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-width: 0;
   }
-  .led-scale {
+
+  .ticks {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0 14px;
-    margin-bottom: 6px;
+    padding: 0 18px;
+    margin-bottom: 4px;
+    pointer-events: none;
+  }
+  .tick {
+    width: 2px;
     height: 5px;
-  }
-  .led-tick {
-    width: 3px;
-    height: 4px;
     border-radius: 1px;
-    background: #2c2f38;
-    transition: background-color 0.06s, box-shadow 0.06s;
+    background: #3a3d47;
+    transition: background-color 0.1s, box-shadow 0.1s;
   }
-  .led-tick.major {
-    height: 6px;
-    width: 3.5px;
+  .tick.major { height: 7px; width: 2.5px; }
+  .tick.lit {
+    background: #ffb74d;
+    box-shadow: 0 0 6px #ff9100;
   }
-  .led-tick.lit {
-    background: #ff9100;
-    box-shadow: 0 0 6px #ff9100, 0 0 2px #ffd54f;
+
+  .track-wrap {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    display: flex;
+    align-items: center;
   }
+  .fader-slot {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    height: 8px;
+    border-radius: 4px;
+    background: #08090b;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.08);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .fader-glow {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e65100 0%, #ff9100 70%, #ffd54f 100%);
+    box-shadow: 0 0 10px var(--accent-glow);
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type=range]:focus { outline: none; }
+
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 8px;
+    background: transparent;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 24px;
+    margin-top: -8px;
+    border-radius: 5px;
+    border: 1px solid #111;
+    background-image:
+      linear-gradient(90deg,
+        transparent 0%, transparent 45%,
+        #ffb74d 46%, #ff9100 50%, #ffb74d 54%,
+        transparent 55%, transparent 100%),
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,0.55) 0px, rgba(0,0,0,0.55) 2px,
+        rgba(255,255,255,0.06) 2px, rgba(255,255,255,0.06) 5px),
+      linear-gradient(180deg, #4b4f5c 0%, #2a2c34 50%, #1c1e24 100%);
+    box-shadow:
+      0 4px 8px rgba(0,0,0,0.85),
+      inset 0 1px 0 rgba(255,255,255,0.28),
+      inset 0 -1px 0 rgba(0,0,0,0.7);
+  }
+
   .ch-val {
-    width: 38px;
-    text-align: right;
-    font-size: 16px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: #ff9100;
+    width: 40px; text-align: right; font-size: 16px;
+    font-weight: 800; font-variant-numeric: tabular-nums;
+    color: #ffb74d;
     text-shadow: 0 0 8px rgba(255, 145, 0, 0.35);
     flex-shrink: 0;
   }
 
-  /* Hardware Fader Styling (v3.2 exact) */
-  input[type=range].hw-fader {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 34px;
-    background: transparent;
-    margin: 0;
-    padding: 0;
-    cursor: pointer;
-    --fill: 0%;
-  }
-  input[type=range].hw-fader:focus {
-    outline: none;
-  }
-  input[type=range].hw-fader::-webkit-slider-runnable-track {
-    width: 100%;
-    height: 10px;
-    border-radius: 5px;
-    background:
-      linear-gradient(90deg, #ff6d00 0%, #ffab00 var(--fill), #08090b var(--fill), #08090b 100%);
-    box-shadow:
-      inset 0 2px 4px rgba(0, 0, 0, 0.95),
-      0 1px 0 rgba(255, 255, 255, 0.09);
-    border: 1px solid #050507;
-  }
-  input[type=range].hw-fader::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 30px;
-    height: 36px;
-    margin-top: -14px;
-    border-radius: 5px;
-    border: 1px solid #111216;
-    background:
-      linear-gradient(90deg,
-        transparent 0%,
-        transparent 43%,
-        #ff9100 44%,
-        #ffd54f 50%,
-        #ff9100 56%,
-        transparent 57%,
-        transparent 100%),
-      repeating-linear-gradient(90deg,
-        rgba(0, 0, 0, 0.42) 0px,
-        rgba(0, 0, 0, 0.42) 2px,
-        rgba(255, 255, 255, 0.07) 2px,
-        rgba(255, 255, 255, 0.07) 4px),
-      linear-gradient(180deg, #4b505e 0%, #2a2d36 50%, #1d1f26 100%);
-    box-shadow:
-      0 4px 8px rgba(0, 0, 0, 0.8),
-      0 0 10px rgba(255, 145, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.7);
-  }
-  input[type=range].hw-fader::-moz-range-track {
-    width: 100%;
-    height: 10px;
-    border-radius: 5px;
-    background: linear-gradient(90deg, #ff6d00 0%, #ffab00 var(--fill), #08090b var(--fill), #08090b 100%);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.09);
-    border: 1px solid #050507;
-  }
-  input[type=range].hw-fader::-moz-range-thumb {
-    width: 30px;
-    height: 36px;
-    border-radius: 5px;
-    border: 1px solid #111216;
-    background:
-      linear-gradient(90deg,
-        transparent 0%,
-        transparent 43%,
-        #ff9100 44%,
-        #ffd54f 50%,
-        #ff9100 56%,
-        transparent 57%,
-        transparent 100%),
-      linear-gradient(180deg, #4b505e 0%, #2a2d36 50%, #1d1f26 100%);
-    box-shadow:
-      0 4px 8px rgba(0, 0, 0, 0.8),
-      0 0 10px rgba(255, 145, 0, 0.35),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-
-  /* Hardware Console Push-Buttons for LINK Assignments (v3.2 exact) */
-  .link-checks {
+  .cb-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid #262932;
-    background: #111216;
-    padding: 10px;
-    border-radius: 9px;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+    border-top: 1px solid #252730;
   }
-  .chk-box {
+  @media (min-width: 560px) {
+    .cb-grid { grid-template-columns: repeat(8, 1fr); }
+  }
+  .cb-item {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(180deg, #32353f 0%, #22242b 60%, #1a1c22 100%);
-    border: 1px solid #101115;
-    border-radius: 7px;
     padding: 9px 4px 8px 4px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #323540 0%, #202229 55%, #17191f 100%);
+    border: 1px solid #111216;
+    border-top-color: #454957;
+    box-shadow:
+      0 3px 6px rgba(0,0,0,0.75),
+      inset 0 1px 0 rgba(255,255,255,0.14);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    color: #9ba0ad;
+    letter-spacing: 0.5px;
+    color: #8e929f;
     cursor: pointer;
-    box-shadow:
-      0 3px 5px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-    transition: transform 0.06s ease, box-shadow 0.12s ease, color 0.12s ease;
+    transition: transform 0.06s ease, box-shadow 0.1s ease, background 0.1s ease;
   }
-  .chk-box:active {
+  .cb-item:active {
     transform: translateY(1px);
   }
-  .chk-box input {
-    display: none;
-  }
-  .chk-led {
-    width: 18px;
+  .cb-item input { display: none; }
+
+  .cb-led {
+    width: 22px;
     height: 4px;
     border-radius: 2px;
-    background: #121317;
-    border: 1px solid #090a0c;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
-    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+    background: #0b0c0e;
+    border: 1px solid #1c1e24;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
+    transition: background 0.12s ease, box-shadow 0.12s ease;
   }
-  .chk-box.checked {
-    background: linear-gradient(180deg, #272932 0%, #1d1f26 100%);
-    color: #fff3e0;
-    border-color: #3d3326;
-    transform: translateY(1px);
+
+  .cb-item.checked {
+    background: linear-gradient(180deg, #1d1f26 0%, #262932 100%);
+    border-color: #3d2a12;
+    border-top-color: #14151a;
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.8),
-      0 0 8px rgba(255, 145, 0, 0.18),
-      inset 0 1px 2px rgba(0, 0, 0, 0.5);
+      inset 0 2px 5px rgba(0,0,0,0.85),
+      0 0 10px rgba(255, 145, 0, 0.22);
+    color: #ffd54f;
+    text-shadow: 0 0 8px rgba(255, 145, 0, 0.5);
   }
-  .chk-box.checked .chk-led {
-    background: #ff9100;
+  .cb-item.checked .cb-led {
+    background: linear-gradient(90deg, #ff8f00 0%, #ffd54f 50%, #ff8f00 100%);
     border-color: #ffb74d;
     box-shadow:
       0 0 8px #ff9100,
-      0 0 3px #ffe082;
+      0 0 14px rgba(255, 145, 0, 0.8);
   }
   .curve-row { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
   .curve-sel {
@@ -534,31 +418,20 @@
 </head>
 <body>
 
-<div id="updateBar" class="update-bar">
-  <span id="updateText">Nueva versi&oacute;n disponible</span>
+<div id="updateBanner">
+  <span id="updateText">Nueva versión disponible</span>
   <button onclick="applyUpdate()">Actualizar ahora</button>
 </div>
 
 <div class="top-bar">
   <div class="title-wrap">
     <div class="title-row">
-<<<<<<< HEAD
-      <div class="title">DIMMER</div>
-      <span id="verBadge" class="ver-badge">v3.6</span>
-=======
       <strong>DIMMER</strong>
       <span id="verTag" class="ver-badge">v3.10</span>
->>>>>>> VeroCoderControl
     </div>
-    <div id="deviceLabel" class="device-sub">Sin conexi&oacute;n BLE</div>
+    <span id="devTag" class="dev-tag">Sin conexión</span>
   </div>
   <div class="actions">
-<<<<<<< HEAD
-    <button id="dmxToggleBtn" class="btn btn-dmx" onclick="toggleDmxBar()">DMX 001</button>
-    <button class="btn btn-blackout" onclick="blackout()">Blackout</button>
-    <button id="connectBtn" class="btn btn-connect" onclick="handleConnectClick()">Conectar</button>
-    <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo">&#128269;</button>
-=======
     <button id="dmxToggleBtn" class="btn btn-dmx-cfg" onclick="toggleDmxPanel()" title="Configurar dirección base DMX512">DMX 001</button>
     <button id="curveToggleBtn" class="btn btn-dmx-cfg" onclick="toggleCurvePanel()" title="Curva de respuesta de cada canal / link">Curva</button>
     <button id="syncBtn" class="btn btn-sync" onclick="syncFromDimmer()" title="Leer el estado del dimmer (canales, links y DMX)">Sync</button>
@@ -567,31 +440,21 @@
     <button id="scanBtn" class="btn btn-scan" onclick="scanAndConnect()" title="Buscar otro dispositivo BLE">&#x1F50D;</button>
     <button class="btn btn-icon ios-hide" onclick="toggleFullScreen()" title="Pantalla completa">&#x26F6;</button>
     <button id="disconnectBtn" class="btn" style="background:#ffd6d6;color:#8b0000;font-weight:bold;border:1px solid #c00;" onclick="disconnectBle()" title="Desconectar BLE">&#x274C; Desconectar</button>
->>>>>>> VeroCoderControl
   </div>
 </div>
 
-<div id="dmxBar" class="dmx-bar">
-  <div class="dmx-header-row">
-    <span class="dmx-label">Direcci&oacute;n Base DMX512</span>
-    <span id="dmxRangeText" class="dmx-range">Canales activos: 001 &ndash; 012</span>
+<div id="dmxPanel" class="dmx-bar">
+  <div class="dmx-info">
+    <span class="dmx-title">DIRECCIÓN BASE DMX512 (12 CH)</span>
+    <span class="dmx-range" id="dmxRangeText">Canales activos: 001 – 012</span>
   </div>
   <div class="dmx-controls">
-<<<<<<< HEAD
-    <button class="dmx-step" onclick="stepDmx(-10)">-10</button>
-    <button class="dmx-step" onclick="stepDmx(-1)">-1</button>
-    <input id="dmxInput" class="dmx-input" type="number" min="1" max="501" value="1" onchange="onDmxInputChange()">
-    <button class="dmx-step" onclick="stepDmx(1)">+1</button>
-    <button class="dmx-step" onclick="stepDmx(10)">+10</button>
-    <button class="dmx-set" onclick="applyAndSendDmx()">SET</button>
-=======
     <button class="dmx-step" onclick="stepDmx(-10)" title="-10">-10</button>
     <button class="dmx-step" onclick="stepDmx(-1)" title="-1">-1</button>
     <input id="dmxInput" class="dmx-display" type="number" inputmode="numeric" min="1" max="503" value="1" onchange="onDmxInputChange(this.value)">
     <button class="dmx-step" onclick="stepDmx(1)" title="+1">+1</button>
     <button class="dmx-step" onclick="stepDmx(10)" title="+10">+10</button>
     <button class="dmx-send" onclick="confirmDmxAddress()">SET</button>
->>>>>>> VeroCoderControl
   </div>
 </div>
 
@@ -618,21 +481,117 @@
 </div>
 
 <div class="tabs">
-  <button id="tab1" class="tab active" onclick="switchMode(1)">Modo Individual (CH0&ndash;CH7)</button>
-  <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0&ndash;LINK3)</button>
+  <button id="tab1" class="tab active" onclick="switchMode(1)">Modo Individual (CH0–CH7)</button>
+  <button id="tab2" class="tab" onclick="switchMode(2)">Modo Link (LINK0–LINK3)</button>
 </div>
 
-<div id="screen1" class="screen active"></div>
-<div id="screen2" class="screen"></div>
+<div id="screen1" class="screen active">
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH0</div><div class="ch-dmx-sub" id="ch_dmx_0">DMX 001</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_0"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_0"></div></div><input id="ch_slider_0" type="range" min="0" max="100" value="0" oninput="onChSlide(0, this.value)"></div></div><div class="ch-val" id="ch_val_0">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH1</div><div class="ch-dmx-sub" id="ch_dmx_1">DMX 002</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_1"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_1"></div></div><input id="ch_slider_1" type="range" min="0" max="100" value="0" oninput="onChSlide(1, this.value)"></div></div><div class="ch-val" id="ch_val_1">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH2</div><div class="ch-dmx-sub" id="ch_dmx_2">DMX 003</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_2"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_2"></div></div><input id="ch_slider_2" type="range" min="0" max="100" value="0" oninput="onChSlide(2, this.value)"></div></div><div class="ch-val" id="ch_val_2">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH3</div><div class="ch-dmx-sub" id="ch_dmx_3">DMX 004</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_3"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_3"></div></div><input id="ch_slider_3" type="range" min="0" max="100" value="0" oninput="onChSlide(3, this.value)"></div></div><div class="ch-val" id="ch_val_3">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH4</div><div class="ch-dmx-sub" id="ch_dmx_4">DMX 005</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_4"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_4"></div></div><input id="ch_slider_4" type="range" min="0" max="100" value="0" oninput="onChSlide(4, this.value)"></div></div><div class="ch-val" id="ch_val_4">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH5</div><div class="ch-dmx-sub" id="ch_dmx_5">DMX 006</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_5"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_5"></div></div><input id="ch_slider_5" type="range" min="0" max="100" value="0" oninput="onChSlide(5, this.value)"></div></div><div class="ch-val" id="ch_val_5">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH6</div><div class="ch-dmx-sub" id="ch_dmx_6">DMX 007</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_6"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_6"></div></div><input id="ch_slider_6" type="range" min="0" max="100" value="0" oninput="onChSlide(6, this.value)"></div></div><div class="ch-val" id="ch_val_6">0</div></div></div>
+  <div class="fader-card"><div class="fader-top"><div class="ch-label-wrap"><div class="ch-label">CH7</div><div class="ch-dmx-sub" id="ch_dmx_7">DMX 008</div></div><div class="fader-unit"><div class="ticks" id="ch_ticks_7"></div><div class="track-wrap"><div class="fader-slot"><div class="fader-glow" id="ch_glow_7"></div></div><input id="ch_slider_7" type="range" min="0" max="100" value="0" oninput="onChSlide(7, this.value)"></div></div><div class="ch-val" id="ch_val_7">0</div></div></div>
+</div>
+
+<div id="screen2" class="screen">
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK0</div><div class="ch-dmx-sub" id="link_dmx_0">DMX 009</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_0"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_0"></div></div>
+          <input id="link_slider_0" type="range" min="0" max="100" value="0" oninput="onLinkSlide(0, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_0">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l0_b0"><input type="checkbox" id="cb_l0_b0" onchange="onLinkCheck(0, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l0_b1"><input type="checkbox" id="cb_l0_b1" onchange="onLinkCheck(0, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l0_b2"><input type="checkbox" id="cb_l0_b2" onchange="onLinkCheck(0, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l0_b3"><input type="checkbox" id="cb_l0_b3" onchange="onLinkCheck(0, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l0_b4"><input type="checkbox" id="cb_l0_b4" onchange="onLinkCheck(0, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l0_b5"><input type="checkbox" id="cb_l0_b5" onchange="onLinkCheck(0, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l0_b6"><input type="checkbox" id="cb_l0_b6" onchange="onLinkCheck(0, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l0_b7"><input type="checkbox" id="cb_l0_b7" onchange="onLinkCheck(0, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK1</div><div class="ch-dmx-sub" id="link_dmx_1">DMX 010</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_1"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_1"></div></div>
+          <input id="link_slider_1" type="range" min="0" max="100" value="0" oninput="onLinkSlide(1, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_1">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l1_b0"><input type="checkbox" id="cb_l1_b0" onchange="onLinkCheck(1, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l1_b1"><input type="checkbox" id="cb_l1_b1" onchange="onLinkCheck(1, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l1_b2"><input type="checkbox" id="cb_l1_b2" onchange="onLinkCheck(1, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l1_b3"><input type="checkbox" id="cb_l1_b3" onchange="onLinkCheck(1, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l1_b4"><input type="checkbox" id="cb_l1_b4" onchange="onLinkCheck(1, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l1_b5"><input type="checkbox" id="cb_l1_b5" onchange="onLinkCheck(1, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l1_b6"><input type="checkbox" id="cb_l1_b6" onchange="onLinkCheck(1, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l1_b7"><input type="checkbox" id="cb_l1_b7" onchange="onLinkCheck(1, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK2</div><div class="ch-dmx-sub" id="link_dmx_2">DMX 011</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_2"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_2"></div></div>
+          <input id="link_slider_2" type="range" min="0" max="100" value="0" oninput="onLinkSlide(2, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_2">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l2_b0"><input type="checkbox" id="cb_l2_b0" onchange="onLinkCheck(2, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l2_b1"><input type="checkbox" id="cb_l2_b1" onchange="onLinkCheck(2, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l2_b2"><input type="checkbox" id="cb_l2_b2" onchange="onLinkCheck(2, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l2_b3"><input type="checkbox" id="cb_l2_b3" onchange="onLinkCheck(2, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l2_b4"><input type="checkbox" id="cb_l2_b4" onchange="onLinkCheck(2, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l2_b5"><input type="checkbox" id="cb_l2_b5" onchange="onLinkCheck(2, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l2_b6"><input type="checkbox" id="cb_l2_b6" onchange="onLinkCheck(2, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l2_b7"><input type="checkbox" id="cb_l2_b7" onchange="onLinkCheck(2, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
+  <div class="fader-card">
+    <div class="fader-top">
+      <div class="ch-label-wrap"><div class="ch-label">LINK3</div><div class="ch-dmx-sub" id="link_dmx_3">DMX 012</div></div>
+      <div class="fader-unit">
+        <div class="ticks" id="link_ticks_3"></div>
+        <div class="track-wrap">
+          <div class="fader-slot"><div class="fader-glow" id="link_glow_3"></div></div>
+          <input id="link_slider_3" type="range" min="0" max="100" value="0" oninput="onLinkSlide(3, this.value)">
+        </div>
+      </div>
+      <div class="ch-val" id="link_val_3">0</div>
+    </div>
+    <div class="cb-grid">
+      <label class="cb-item" id="lbl_l3_b0"><input type="checkbox" id="cb_l3_b0" onchange="onLinkCheck(3, 0, this.checked)"><span class="cb-led"></span>CH0</label>
+      <label class="cb-item" id="lbl_l3_b1"><input type="checkbox" id="cb_l3_b1" onchange="onLinkCheck(3, 1, this.checked)"><span class="cb-led"></span>CH1</label>
+      <label class="cb-item" id="lbl_l3_b2"><input type="checkbox" id="cb_l3_b2" onchange="onLinkCheck(3, 2, this.checked)"><span class="cb-led"></span>CH2</label>
+      <label class="cb-item" id="lbl_l3_b3"><input type="checkbox" id="cb_l3_b3" onchange="onLinkCheck(3, 3, this.checked)"><span class="cb-led"></span>CH3</label>
+      <label class="cb-item" id="lbl_l3_b4"><input type="checkbox" id="cb_l3_b4" onchange="onLinkCheck(3, 4, this.checked)"><span class="cb-led"></span>CH4</label>
+      <label class="cb-item" id="lbl_l3_b5"><input type="checkbox" id="cb_l3_b5" onchange="onLinkCheck(3, 5, this.checked)"><span class="cb-led"></span>CH5</label>
+      <label class="cb-item" id="lbl_l3_b6"><input type="checkbox" id="cb_l3_b6" onchange="onLinkCheck(3, 6, this.checked)"><span class="cb-led"></span>CH6</label>
+      <label class="cb-item" id="lbl_l3_b7"><input type="checkbox" id="cb_l3_b7" onchange="onLinkCheck(3, 7, this.checked)"><span class="cb-led"></span>CH7</label>
+    </div>
+  </div>
+</div>
 
 <script>
-<<<<<<< HEAD
-  var LOCAL_VERSION = '3.6';
-  var BLE_HEADER = 0x55;
-  var CMD_DMX_BASE = 0x0C;
-  var MAX_DMX_BASE = 501;
-  var PACING_DELAY_MS = 120;
-=======
   var LOCAL_VERSION = '3.10';
   var HEADER_BYTE = 0x55;
   var CMD_SET_DMX_BASE = 0x0C; // 0x00..0x07 = CH0..CH7, 0x08..0x0B = LINK0..LINK3, 0x0C = DMX SET
@@ -647,22 +606,11 @@
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.body.classList.add('is-ios');
->>>>>>> VeroCoderControl
 
-  var bleChar = null;
-  var pairedDevice = null;
-  var isSending = false;
-  var isReconnecting = false;
-  var wakeLock = null;
-  var packetQueue = new Map();
+  var verEl = document.getElementById('verTag');
+  if (verEl) verEl.textContent = 'v' + LOCAL_VERSION;
 
-  var activeMode = 1;
-  var dmxBaseAddr = 1;
-  var chValues = [0, 0, 0, 0, 0, 0, 0, 0];
-  var linkValues = [0, 0, 0, 0];
-  var linkMasks = [0, 0, 0, 0];
-
-  function generateTouchIcon() {
+  (function buildAppIcons() {
     try {
       var canvas = document.createElement('canvas');
       canvas.width = 180;
@@ -671,381 +619,280 @@
       ctx.fillStyle = '#17181d';
       ctx.fillRect(0, 0, 180, 180);
 
-      var cols = [42, 90, 138];
-      var fills = [62, 108, 82];
+      var xs = [44, 90, 136];
+      var ys = [110, 62, 86];
       for (var i = 0; i < 3; i++) {
-        var cx = cols[i];
-        var fh = fills[i];
         ctx.fillStyle = '#08090b';
-        ctx.beginPath();
-        ctx.roundRect(cx - 8, 26, 16, 128, 8);
-        ctx.fill();
-
+        ctx.fillRect(xs[i] - 5, 24, 10, 132);
         ctx.fillStyle = '#ff9100';
-        ctx.beginPath();
-        ctx.roundRect(cx - 8, 154 - fh, 16, fh, 8);
-        ctx.fill();
-
-        var ky = 154 - fh - 13;
-        ctx.fillStyle = '#3d414d';
-        ctx.beginPath();
-        ctx.roundRect(cx - 20, ky, 40, 26, 6);
-        ctx.fill();
-
+        ctx.fillRect(xs[i] - 5, ys[i], 10, 156 - ys[i]);
+        ctx.fillStyle = '#363945';
+        ctx.fillRect(xs[i] - 16, ys[i] - 13, 32, 26);
+        ctx.strokeStyle = '#111114';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(xs[i] - 16, ys[i] - 13, 32, 26);
         ctx.fillStyle = '#ffb74d';
-        ctx.fillRect(cx - 14, ky + 11, 28, 4);
+        ctx.fillRect(xs[i] - 13, ys[i] - 2, 26, 4);
       }
-      var link = document.getElementById('appleTouchIcon');
-      if (link) link.href = canvas.toDataURL('image/png');
+      var pngUrl = canvas.toDataURL('image/png');
+      var appleLink = document.getElementById('appleIcon');
+      if (appleLink) appleLink.href = pngUrl;
     } catch (e) {}
+  })();
+
+  var pairedDevice = null;
+  var bleChar = null;
+  var isConnecting = false;
+  var activeMode = 1;
+  var dmxBaseAddress = 1;
+  var isDmxPanelOpen = false;
+
+  var chValues = [0, 0, 0, 0, 0, 0, 0, 0];
+  var linkValues = [0, 0, 0, 0];
+  var linkMasks = [0, 0, 0, 0];
+
+  var pendingQueue = [];
+  var isWriting = false;
+
+  function pad3(num) {
+    var s = String(num);
+    while (s.length < 3) s = '0' + s;
+    return s;
   }
 
-  function pad3(n) {
-    if (n < 10) return '00' + n;
-    if (n < 100) return '0' + n;
-    return '' + n;
-  }
+  function updateDmxLabels() {
+    var endAddr = dmxBaseAddress + 11;
+    var toggleBtn = document.getElementById('dmxToggleBtn');
+    if (toggleBtn) toggleBtn.textContent = 'DMX ' + pad3(dmxBaseAddress);
 
-  function toggleDmxBar() {
-    var bar = document.getElementById('dmxBar');
-    var btn = document.getElementById('dmxToggleBtn');
-    var isOpen = bar.classList.contains('open');
-    if (isOpen) {
-      bar.classList.remove('open');
-      btn.classList.remove('active');
-    } else {
-      bar.classList.add('open');
-      btn.classList.add('active');
-    }
-  }
-
-  function closeDmxBar() {
-    var bar = document.getElementById('dmxBar');
-    var btn = document.getElementById('dmxToggleBtn');
-    if (bar) bar.classList.remove('open');
-    if (btn) btn.classList.remove('active');
-  }
-
-  function clampDmx(val) {
-    var n = parseInt(val, 10);
-    if (isNaN(n) || n < 1) return 1;
-    if (n > MAX_DMX_BASE) return MAX_DMX_BASE;
-    return n;
-  }
-
-  function updateDmxUI() {
-    var input = document.getElementById('dmxInput');
-    if (input) input.value = dmxBaseAddr;
-
-    var endAddr = dmxBaseAddr + 11;
     var rangeEl = document.getElementById('dmxRangeText');
     if (rangeEl) {
-      rangeEl.textContent = 'Canales activos: ' + pad3(dmxBaseAddr) + ' \u2013 ' + pad3(endAddr);
+      rangeEl.textContent = 'Canales activos: ' + pad3(dmxBaseAddress) + ' – ' + pad3(endAddr);
     }
-
-    var toggleBtn = document.getElementById('dmxToggleBtn');
-    if (toggleBtn) {
-      toggleBtn.textContent = 'DMX ' + pad3(dmxBaseAddr);
+    for (var ch = 0; ch < 8; ch++) {
+      var subEl = document.getElementById('ch_dmx_' + ch);
+      if (subEl) subEl.textContent = 'DMX ' + pad3(dmxBaseAddress + ch);
     }
-
-    for (var i = 0; i < 8; i++) {
-      var sub = document.getElementById('dmx_ch_' + i);
-      if (sub) {
-        sub.textContent = 'DMX ' + pad3(dmxBaseAddr + i);
-      }
-    }
-
     for (var l = 0; l < 4; l++) {
-      var linkSub = document.getElementById('dmx_link_' + l);
-      if (linkSub) {
-        linkSub.textContent = 'DMX ' + pad3(dmxBaseAddr + 8 + l);
-      }
+      var linkSubEl = document.getElementById('link_dmx_' + l);
+      if (linkSubEl) linkSubEl.textContent = 'DMX ' + pad3(dmxBaseAddress + 8 + l);
     }
   }
 
-  function sendDmxBasePacket() {
-    var highByte = (dmxBaseAddr >> 8) & 0xFF;
-    var lowByte = dmxBaseAddr & 0xFF;
-    enqueuePacket(CMD_DMX_BASE, highByte, lowByte);
-  }
-
-  function setDmxAddress(newAddr, sendBle) {
-    dmxBaseAddr = clampDmx(newAddr);
-    try {
-      localStorage.setItem('dimmer_dmx_base', String(dmxBaseAddr));
-    } catch (e) {}
-    updateDmxUI();
-    if (sendBle) {
-      sendDmxBasePacket();
-    }
+  function setDmxAddressValue(newAddr, shouldSend) {
+    var parsed = parseInt(newAddr, 10);
+    if (isNaN(parsed)) parsed = 1;
+    if (parsed < 1) parsed = 1;
+    if (parsed > DMX_MAX_BASE) parsed = DMX_MAX_BASE;
+    dmxBaseAddress = parsed;
+    var inp = document.getElementById('dmxInput');
+    if (inp) inp.value = dmxBaseAddress;
+    try { localStorage.setItem('dimmer_dmx_base', String(dmxBaseAddress)); } catch (e) {}
+    updateDmxLabels();
+    if (shouldSend) sendDmxAddress();
   }
 
   function stepDmx(delta) {
-    setDmxAddress(dmxBaseAddr + delta, true);
+    setDmxAddressValue(dmxBaseAddress + delta, true);
   }
 
-  function onDmxInputChange() {
-    var input = document.getElementById('dmxInput');
-    setDmxAddress(input.value, true);
+  function onDmxInputChange(rawVal) {
+    setDmxAddressValue(rawVal, true);
   }
 
-  function applyAndSendDmx() {
-    var input = document.getElementById('dmxInput');
-    setDmxAddress(input.value, true);
-    closeDmxBar();
+  function sendDmxAddress() {
+    var highByte = (dmxBaseAddress >> 8) & 0xFF;
+    var lowByte = dmxBaseAddress & 0xFF;
+    enqueuePacket(CMD_SET_DMX_BASE, highByte, lowByte);
   }
 
-  function restoreSavedDmx() {
+  function setDmxPanelOpen(openState) {
+    isDmxPanelOpen = openState;
+    var panel = document.getElementById('dmxPanel');
+    var btn = document.getElementById('dmxToggleBtn');
+    if (panel) panel.classList.toggle('open', isDmxPanelOpen);
+    if (btn) btn.classList.toggle('active', isDmxPanelOpen);
+  }
+
+  function toggleDmxPanel() {
+    setDmxPanelOpen(!isDmxPanelOpen);
+  }
+
+  function confirmDmxAddress() {
+    var inp = document.getElementById('dmxInput');
+    setDmxAddressValue(inp ? inp.value : dmxBaseAddress, true);
+    setDmxPanelOpen(false);
+  }
+
+  (function restoreSavedDmx() {
     try {
-<<<<<<< HEAD
-      var saved = localStorage.getItem('dimmer_dmx_base');
-      if (saved) {
-        dmxBaseAddr = clampDmx(saved);
-      }
-    } catch (e) {}
-    updateDmxUI();
-  }
-=======
       updateDmxLabels(); // el valor real se lee del dimmer (flash) con Sync
     } catch (e) {
       updateDmxLabels();
     }
   })();
->>>>>>> VeroCoderControl
 
-  function buildLedTicks(prefix, idx) {
-    var html = '<div class="led-scale" id="leds_' + prefix + '_' + idx + '">';
-    for (var t = 0; t <= 20; t++) {
-      var cls = (t % 5 === 0) ? 'led-tick major' : 'led-tick';
+  function initTicks(containerId) {
+    var el = document.getElementById(containerId);
+    if (!el) return;
+    var html = '';
+    for (var i = 0; i < TOTAL_TICKS; i++) {
+      var cls = (i % 5 === 0) ? 'tick major' : 'tick';
       html += '<span class="' + cls + '"></span>';
     }
-    html += '</div>';
-    return html;
+    el.innerHTML = html;
   }
 
-  function updateFaderVisuals(slider, val, prefix, idx) {
-    if (slider) {
-      slider.style.setProperty('--fill', val + '%');
-    }
-    var container = document.getElementById('leds_' + prefix + '_' + idx);
-    if (!container) return;
-    var ticks = container.children;
-    var litCount = Math.round((val / 100) * 20);
-    for (var i = 0; i < ticks.length; i++) {
-      if (i <= litCount && val > 0) {
-        ticks[i].classList.add('lit');
-      } else {
-        ticks[i].classList.remove('lit');
+  for (var c = 0; c < 8; c++) initTicks('ch_ticks_' + c);
+  for (var l = 0; l < 4; l++) initTicks('link_ticks_' + l);
+
+  function updateFaderVisual(prefix, idx, val) {
+    var glow = document.getElementById(prefix + '_glow_' + idx);
+    if (glow) glow.style.width = val + '%';
+
+    var ticksEl = document.getElementById(prefix + '_ticks_' + idx);
+    if (ticksEl) {
+      var spans = ticksEl.children;
+      var activeCount = Math.round((val / 100) * (TOTAL_TICKS - 1));
+      for (var i = 0; i < spans.length; i++) {
+        if (val > 0 && i <= activeCount) {
+          spans[i].classList.add('lit');
+        } else {
+          spans[i].classList.remove('lit');
+        }
       }
     }
   }
 
-  function buildUI() {
-    var s1 = document.getElementById('screen1');
-    var html1 = '';
-    for (var i = 0; i < 8; i++) {
-      html1 +=
-        '<div class="fader-card">' +
-          '<div class="fader-row">' +
-            '<div class="ch-info">' +
-              '<span class="ch-label">CH' + i + '</span>' +
-              '<span class="ch-dmx" id="dmx_ch_' + i + '">DMX ' + pad3(dmxBaseAddr + i) + '</span>' +
-            '</div>' +
-            '<div class="fader-track-box">' +
-              buildLedTicks('ch', i) +
-              '<input id="slider_ch_' + i + '" class="hw-fader" type="range" min="0" max="100" value="0" oninput="onChSlide(' + i + ', this)">' +
-            '</div>' +
-            '<span class="ch-val" id="val_ch_' + i + '">0</span>' +
-          '</div>' +
-        '</div>';
+  function requestWakeLock() {
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').catch(function() {});
     }
-    s1.innerHTML = html1;
+  }
 
-    var s2 = document.getElementById('screen2');
-    var html2 = '';
-    for (var l = 0; l < 4; l++) {
-      var checksHtml = '<div class="link-checks">';
-      for (var c = 0; c < 8; c++) {
-        checksHtml +=
-          '<label class="chk-box" id="lbl_link_' + l + '_' + c + '">' +
-            '<span class="chk-led"></span>' +
-            '<input type="checkbox" id="chk_link_' + l + '_' + c + '" onchange="onLinkCheck(' + l + ', ' + c + ', this)">' +
-            '<span>CH' + c + '</span>' +
-          '</label>';
+  function buildPacket(cmd, b2, b3) {
+    var crc = (HEADER_BYTE + cmd + b2 + b3) & 0xFF;
+    return new Uint8Array([HEADER_BYTE, cmd, b2, b3, crc]);
+  }
+
+  function enqueuePacket(cmd, b2, b3) {
+    var pkt = buildPacket(cmd, b2, b3);
+    var found = false;
+    for (var i = 0; i < pendingQueue.length; i++) {
+      if (pendingQueue[i].cmd === cmd) {
+        pendingQueue[i].pkt = pkt;
+        found = true;
+        break;
       }
-      checksHtml += '</div>';
-
-      html2 +=
-        '<div class="fader-card">' +
-          '<div class="fader-row">' +
-            '<div class="ch-info">' +
-              '<span class="ch-label">LINK' + l + '</span>' +
-              '<span class="ch-dmx" id="dmx_link_' + l + '">DMX ' + pad3(dmxBaseAddr + 8 + l) + '</span>' +
-            '</div>' +
-            '<div class="fader-track-box">' +
-              buildLedTicks('link', l) +
-              '<input id="slider_link_' + l + '" class="hw-fader" type="range" min="0" max="100" value="0" oninput="onLinkSlide(' + l + ', this)">' +
-            '</div>' +
-            '<span class="ch-val" id="val_link_' + l + '">0</span>' +
-          '</div>' +
-          checksHtml +
-        '</div>';
     }
-    s2.innerHTML = html2;
+    if (!found) {
+      pendingQueue.push({ cmd: cmd, pkt: pkt });
+    }
+    processQueue();
   }
 
-  function buildPacket(cmd, val, extraByte) {
-    var c = cmd & 0xFF;
-    var v = val & 0xFF;
-    var e = extraByte & 0xFF;
-    var crc = (BLE_HEADER + c + v + e) & 0xFF;
-    return new Uint8Array([BLE_HEADER, c, v, e, crc]);
-  }
-
-  function enqueuePacket(cmd, val, extraByte) {
-    if (!bleChar) return;
-    packetQueue.set(cmd, buildPacket(cmd, val, extraByte));
-    flushQueue();
-  }
-
-  function flushQueue() {
-    if (isSending || !bleChar || packetQueue.size === 0) return;
-    isSending = true;
-    var firstKey = packetQueue.keys().next().value;
-    var packet = packetQueue.get(firstKey);
-    packetQueue.delete(firstKey);
-
-    var writePromise = bleChar.writeValueWithoutResponse
-      ? bleChar.writeValueWithoutResponse(packet)
-      : bleChar.writeValue(packet);
-
-    writePromise.then(function() {
-      if (packetQueue.size > 0) {
-        setTimeout(function() {
-          isSending = false;
-          flushQueue();
-        }, PACING_DELAY_MS);
-      } else {
-        isSending = false;
-      }
-    }).catch(function(err) {
-      console.error(err);
-      isSending = false;
-      if (packetQueue.size > 0) {
-        setTimeout(flushQueue, PACING_DELAY_MS);
-      }
+  function processQueue() {
+    if (isWriting || !bleChar || pendingQueue.length === 0) return;
+    isWriting = true;
+    var item = pendingQueue.shift();
+    bleChar.writeValueWithoutResponse(item.pkt).then(function() {
+      isWriting = false;
+      if (pendingQueue.length > 0) processQueue();
+    }).catch(function(e) {
+      console.error('BLE write error:', e);
+      isWriting = false;
+      if (pendingQueue.length > 0) processQueue();
     });
   }
 
-  function onChSlide(ch, slider) {
-    var val = parseInt(slider.value, 10);
+  function onChSlide(ch, rawVal) {
+    var val = parseInt(rawVal, 10);
     chValues[ch] = val;
-    document.getElementById('val_ch_' + ch).textContent = val;
-    updateFaderVisuals(slider, val, 'ch', ch);
-    if (activeMode === 1) {
-      enqueuePacket(ch, val, 0x00);
-    }
+    document.getElementById('ch_val_' + ch).textContent = val;
+    updateFaderVisual('ch', ch, val);
+    if (activeMode === 1) enqueuePacket(ch, val, 0x00);
   }
 
-  function onLinkSlide(idx, slider) {
-    var val = parseInt(slider.value, 10);
+  function onLinkSlide(idx, rawVal) {
+    var val = parseInt(rawVal, 10);
     linkValues[idx] = val;
-    document.getElementById('val_link_' + idx).textContent = val;
-    updateFaderVisuals(slider, val, 'link', idx);
-    if (activeMode === 2) {
-      enqueuePacket(8 + idx, val, linkMasks[idx]);
-    }
+    document.getElementById('link_val_' + idx).textContent = val;
+    updateFaderVisual('link', idx, val);
+    if (activeMode === 2) enqueuePacket(8 + idx, val, linkMasks[idx]);
   }
 
-  function onLinkCheck(idx, chBit, checkbox) {
-    var lbl = document.getElementById('lbl_link_' + idx + '_' + chBit);
-    if (checkbox.checked) {
-      linkMasks[idx] |= (1 << chBit);
-      lbl.classList.add('checked');
-
-      for (var other = 0; other < 4; other++) {
-        if (other !== idx && (linkMasks[other] & (1 << chBit))) {
-          linkMasks[other] &= ~(1 << chBit);
-          var otherChk = document.getElementById('chk_link_' + other + '_' + chBit);
-          var otherLbl = document.getElementById('lbl_link_' + other + '_' + chBit);
-          if (otherChk) otherChk.checked = false;
+  function onLinkCheck(idx, bit, isChecked) {
+    if (isChecked) {
+      for (var otherIdx = 0; otherIdx < 4; otherIdx++) {
+        if (otherIdx === idx) continue;
+        if ((linkMasks[otherIdx] & (1 << bit)) !== 0) {
+          linkMasks[otherIdx] &= ~(1 << bit);
+          var otherCb = document.getElementById('cb_l' + otherIdx + '_b' + bit);
+          var otherLbl = document.getElementById('lbl_l' + otherIdx + '_b' + bit);
+          if (otherCb) otherCb.checked = false;
           if (otherLbl) otherLbl.classList.remove('checked');
-          if (activeMode === 2) {
-            enqueuePacket(8 + other, linkValues[other], linkMasks[other]);
-          }
+          if (activeMode === 2) enqueuePacket(8 + otherIdx, linkValues[otherIdx], linkMasks[otherIdx]);
         }
       }
+      linkMasks[idx] |= (1 << bit);
     } else {
-      linkMasks[idx] &= ~(1 << chBit);
-      lbl.classList.remove('checked');
+      linkMasks[idx] &= ~(1 << bit);
     }
 
-    if (activeMode === 2) {
-      enqueuePacket(8 + idx, linkValues[idx], linkMasks[idx]);
+    var lbl = document.getElementById('lbl_l' + idx + '_b' + bit);
+    if (lbl) {
+      if (isChecked) lbl.classList.add('checked');
+      else lbl.classList.remove('checked');
     }
+    if (activeMode === 2) enqueuePacket(8 + idx, linkValues[idx], linkMasks[idx]);
   }
 
-  function switchMode(mode) {
-    if (activeMode === mode) return;
-    activeMode = mode;
-
-    document.getElementById('screen1').classList.toggle('active', mode === 1);
-    document.getElementById('screen2').classList.toggle('active', mode === 2);
-    document.getElementById('tab1').classList.toggle('active', mode === 1);
-    document.getElementById('tab2').classList.toggle('active', mode === 2);
-
-    if (mode === 1) {
-      for (var idx = 0; idx < 4; idx++) {
-        linkValues[idx] = 0;
-        var sLink = document.getElementById('slider_link_' + idx);
-        if (sLink) sLink.value = 0;
-        document.getElementById('val_link_' + idx).textContent = '0';
-        updateFaderVisuals(sLink, 0, 'link', idx);
-        enqueuePacket(8 + idx, 0, 0x00);
-      }
-    } else {
+  function switchMode(newMode) {
+    if (activeMode === newMode) return;
+    if (activeMode === 1) {
       for (var ch = 0; ch < 8; ch++) {
         chValues[ch] = 0;
-        var sCh = document.getElementById('slider_ch_' + ch);
-        if (sCh) sCh.value = 0;
-        document.getElementById('val_ch_' + ch).textContent = '0';
-        updateFaderVisuals(sCh, 0, 'ch', ch);
+        document.getElementById('ch_slider_' + ch).value = 0;
+        document.getElementById('ch_val_' + ch).textContent = '0';
+        updateFaderVisual('ch', ch, 0);
         enqueuePacket(ch, 0, 0x00);
       }
+    } else {
+      for (var idx = 0; idx < 4; idx++) {
+        linkValues[idx] = 0;
+        document.getElementById('link_slider_' + idx).value = 0;
+        document.getElementById('link_val_' + idx).textContent = '0';
+        updateFaderVisual('link', idx, 0);
+        enqueuePacket(8 + idx, 0, 0x00);
+      }
     }
+    activeMode = newMode;
+    document.getElementById('screen1').classList.toggle('active', newMode === 1);
+    document.getElementById('screen2').classList.toggle('active', newMode === 2);
+    document.getElementById('tab1').classList.toggle('active', newMode === 1);
+    document.getElementById('tab2').classList.toggle('active', newMode === 2);
   }
 
   function blackout() {
     if (activeMode === 1) {
       for (var ch = 0; ch < 8; ch++) {
         chValues[ch] = 0;
-        var sCh = document.getElementById('slider_ch_' + ch);
-        if (sCh) sCh.value = 0;
-        document.getElementById('val_ch_' + ch).textContent = '0';
-        updateFaderVisuals(sCh, 0, 'ch', ch);
+        document.getElementById('ch_slider_' + ch).value = 0;
+        document.getElementById('ch_val_' + ch).textContent = '0';
+        updateFaderVisual('ch', ch, 0);
         enqueuePacket(ch, 0, 0x00);
       }
     } else {
       for (var idx = 0; idx < 4; idx++) {
         linkValues[idx] = 0;
-        var sLink = document.getElementById('slider_link_' + idx);
-        if (sLink) sLink.value = 0;
-        document.getElementById('val_link_' + idx).textContent = '0';
-        updateFaderVisuals(sLink, 0, 'link', idx);
+        document.getElementById('link_slider_' + idx).value = 0;
+        document.getElementById('link_val_' + idx).textContent = '0';
+        updateFaderVisual('link', idx, 0);
         enqueuePacket(8 + idx, 0, linkMasks[idx]);
       }
     }
   }
 
-<<<<<<< HEAD
-  function requestWakeLock() {
-    if ('wakeLock' in navigator && !wakeLock) {
-      navigator.wakeLock.request('screen').then(function(lock) {
-        wakeLock = lock;
-        wakeLock.addEventListener('release', function() { wakeLock = null; });
-      }).catch(function() {});
-    }
-=======
   // ---- Sync: lectura de la configuracion del dimmer ----
   // Trama CONFIG (20 bytes): AB | CH0..CH7 | LNK0..LNK3 valores | LNK0..LNK3 mascaras | DMX hi | DMX lo | CRC
   // ---- Curva de respuesta (-8.0 .. +8.0) por canal / link ----
@@ -1264,46 +1111,40 @@
     btn.classList.add('connected');
     scanBtn.classList.add('show');
     tag.textContent = deviceName || 'Dispositivo BLE';
->>>>>>> VeroCoderControl
   }
 
-  function setConnectedUI(deviceName) {
-    var btn = document.getElementById('connectBtn');
-    btn.textContent = 'Conectado';
-    btn.className = 'btn btn-connect connected';
-    document.getElementById('deviceLabel').textContent = deviceName || 'Dispositivo BLE';
-    document.getElementById('scanBtn').style.display = 'inline-block';
-    requestWakeLock();
-  }
-
-  function setDisconnectedUI() {
+  function setUiDisconnected(hasSavedDevice) {
     bleChar = null;
-    isSending = false;
     var btn = document.getElementById('connectBtn');
-    if (pairedDevice) {
+    var scanBtn = document.getElementById('scanBtn');
+    var tag = document.getElementById('devTag');
+    btn.classList.remove('connected');
+    if (hasSavedDevice) {
       btn.textContent = 'Reconectar';
-      btn.className = 'btn btn-connect reconnect';
-      document.getElementById('deviceLabel').textContent = (pairedDevice.name || 'Dispositivo') + ' (desconectado)';
-      document.getElementById('scanBtn').style.display = 'inline-block';
+      btn.classList.add('disconnected');
+      scanBtn.classList.add('show');
+      tag.textContent = (pairedDevice && pairedDevice.name ? pairedDevice.name : 'BLE') + ' (desconectado)';
     } else {
       btn.textContent = 'Conectar';
-      btn.className = 'btn btn-connect';
-      document.getElementById('deviceLabel').textContent = 'Sin conexi\u00f3n BLE';
-      document.getElementById('scanBtn').style.display = 'none';
+      btn.classList.remove('disconnected');
+      scanBtn.classList.remove('show');
+      tag.textContent = 'Sin conexión';
     }
   }
 
   function onDeviceDisconnected() {
-    setDisconnectedUI();
+    setUiDisconnected(Boolean(pairedDevice));
   }
 
-  function connectToSavedDevice(silent) {
-    if (!pairedDevice || isReconnecting) return;
-    isReconnecting = true;
-    var btn = document.getElementById('connectBtn');
-    btn.textContent = 'Conectando...';
-
-    pairedDevice.gatt.connect().then(function(server) {
+  function connectToSavedDevice() {
+    if (!pairedDevice || isConnecting) return Promise.resolve(false);
+    if (pairedDevice.gatt && pairedDevice.gatt.connected && bleChar) {
+      setUiConnected(pairedDevice.name);
+      return Promise.resolve(true);
+    }
+    isConnecting = true;
+    document.getElementById('connectBtn').textContent = 'Conectando...';
+    return pairedDevice.gatt.connect().then(function(server) {
       return server.getPrimaryService(0xFFE0);
     }).then(function(service) {
       return service.getCharacteristic(0xFFE1);
@@ -1311,21 +1152,18 @@
       return enableNotifications(ch);
     }).then(function(ch) {
       bleChar = ch;
-      isReconnecting = false;
-      setConnectedUI(pairedDevice.name);
-    }).catch(function(err) {
-      isReconnecting = false;
-      setDisconnectedUI();
-      if (!silent) {
-        alert('No se pudo reconectar: ' + err);
-      }
+      isConnecting = false;
+      setUiConnected(pairedDevice.name);
+      requestWakeLock();
+      return true;
+    }).catch(function(e) {
+      console.warn('Reconexión automática fallida:', e);
+      isConnecting = false;
+      setUiDisconnected(true);
+      return false;
     });
   }
 
-<<<<<<< HEAD
-  function handleConnectClick() {
-    if (bleChar && pairedDevice && pairedDevice.gatt.connected) {
-=======
   var userDisconnected = false; // desconexion pedida por el usuario: no reconectar solo
 
   function disconnectBle() {
@@ -1348,38 +1186,28 @@
     if (pairedDevice) {
       requestWakeLock();
       connectToSavedDevice();
->>>>>>> VeroCoderControl
       return;
     }
-    if (pairedDevice) {
-      connectToSavedDevice(false);
-    } else {
-      scanAndConnect();
-    }
+    scanAndConnect();
   }
 
   function scanAndConnect() {
     if (!navigator.bluetooth) {
-      alert('Web Bluetooth no disponible en este navegador. En iOS usa Bluefy.');
+      alert('Usa Bluefy en iOS/iPadOS o Chrome en Android/PC para conectar por Bluetooth.');
       return;
     }
-<<<<<<< HEAD
-    var btn = document.getElementById('connectBtn');
-    btn.textContent = 'Buscando...';
-
-=======
     userDisconnected = false;
     isConnecting = true;
->>>>>>> VeroCoderControl
     navigator.bluetooth.requestDevice({
       filters: [{ services: [0xFFE0] }]
     }).then(function(device) {
-      if (pairedDevice && pairedDevice !== device) {
+      requestWakeLock();
+      if (pairedDevice) {
         pairedDevice.removeEventListener('gattserverdisconnected', onDeviceDisconnected);
       }
       pairedDevice = device;
       pairedDevice.addEventListener('gattserverdisconnected', onDeviceDisconnected);
-      return device.gatt.connect();
+      return pairedDevice.gatt.connect();
     }).then(function(server) {
       return server.getPrimaryService(0xFFE0);
     }).then(function(service) {
@@ -1388,60 +1216,66 @@
       return enableNotifications(ch);
     }).then(function(ch) {
       bleChar = ch;
-      setConnectedUI(pairedDevice.name);
+      isConnecting = false;
+      setUiConnected(pairedDevice.name);
     }).catch(function(err) {
-      setDisconnectedUI();
+      isConnecting = false;
       if (err && err.name !== 'NotFoundError') {
         alert('Error BLE: ' + err);
       }
+      setUiDisconnected(Boolean(pairedDevice));
     });
   }
 
   document.addEventListener('visibilitychange', function() {
     if (document.visibilityState === 'visible') {
       requestWakeLock();
-<<<<<<< HEAD
-      if (pairedDevice && (!pairedDevice.gatt.connected || !bleChar)) {
-        connectToSavedDevice(true);
-=======
       if (!userDisconnected && pairedDevice && (!pairedDevice.gatt || !pairedDevice.gatt.connected || !bleChar)) {
         connectToSavedDevice();
->>>>>>> VeroCoderControl
       }
     }
   });
 
+  function toggleFullScreen(forceEnter) {
+    if (isIOS) return;
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(function() {});
+    } else if (!forceEnter) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function() {});
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      for (var i = 0; i < regs.length; i++) {
+        regs[i].unregister();
+      }
+    }).catch(function() {});
+  }
+
   function checkForUpdate() {
-    if (!navigator.onLine) return;
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(res) { return res.ok ? res.json() : null; })
       .then(function(data) {
         if (data && data.version && data.version !== LOCAL_VERSION) {
-          document.getElementById('updateText').textContent = 'Versi\u00f3n ' + data.version + ' disponible';
-          document.getElementById('updateBar').style.display = 'flex';
+          document.getElementById('updateText').textContent = 'Versión ' + data.version + ' disponible';
+          document.getElementById('updateBanner').classList.add('show');
         }
-      }).catch(function() {});
+      })
+      .catch(function() {});
   }
 
   function applyUpdate() {
-    if ('caches' in window) {
-      caches.keys().then(function(names) {
-        for (var i = 0; i < names.length; i++) caches.delete(names[i]);
-      });
-    }
-    var baseUrl = window.location.href.split('?')[0];
-    window.location.replace(baseUrl + '?v=' + Date.now());
-  }
+    var cleanCaches = ('caches' in window)
+      ? caches.keys().then(function(keys) {
+          return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+        })
+      : Promise.resolve();
 
-  var badgeEl = document.getElementById('verBadge');
-  if (badgeEl) badgeEl.textContent = 'v' + LOCAL_VERSION;
-
-  generateTouchIcon();
-  restoreSavedDmx();
-  buildUI();
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(function() {});
+    cleanCaches.then(function() {
+      window.location.href = window.location.pathname + '?v=' + Date.now();
+    });
   }
 
   checkForUpdate();
